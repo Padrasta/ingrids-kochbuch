@@ -1038,5 +1038,25 @@
       }
     ],
     "steps": "1. Kartoffeln in kleine Würfel schneiden und in Salzwasser 7–8 Minuten knapp vorgaren. Abgießen und gründlich ausdampfen lassen.\n2. Hähnchenbrust trocken tupfen, in mundgerechte Stücke schneiden und mit Salz und Pfeffer würzen. Das Öl in einer großen beschichteten Pfanne erhitzen, das Hähnchen kräftig anbraten und herausnehmen, sobald es außen Farbe hat. Es gart später in der Sauce fertig.\n3. Die Kartoffelwürfel in derselben Pfanne rundherum kräftig goldbraun braten. Bei Bedarf esslöffelweise Wasser zugeben, damit der Bratensatz nicht verbrennt. Kartoffeln anschließend an den Pfannenrand schieben oder kurz herausnehmen.\n4. Lauch längs aufschneiden, gründlich waschen und in etwa 1 cm breite Ringe schneiden. In die Pfanne geben und bei mittlerer Hitze 6–8 Minuten schmoren, bis er weich wird und an einzelnen Stellen Farbe bekommt. Fein gehackten Knoblauch in der letzten Minute mitbraten.\n5. Frischkäse, Dijon-Senf und zunächst 100 ml Wasser oder Brühe einrühren und den Bratensatz lösen. Mit frisch geriebener Muskatnuss und schwarzem Pfeffer würzen. Bei Bedarf weitere Flüssigkeit zugeben, bis eine cremige Sauce entsteht.\n6. Hähnchen und Kartoffeln zurück in die Pfanne geben. Alles 4–5 Minuten leise köcheln lassen, bis das Hähnchen vollständig gegart ist und die Sauce an Kartoffeln und Lauch haftet.\n7. Parmesan einrühren. Zum Schluss den fein abgeriebenen Zitronenabrieb und zunächst nur einen kleinen Spritzer Zitronensaft zugeben. Abschmecken und bei Bedarf mehr Säure, Salz, Pfeffer oder Muskat ergänzen.\n\nErgibt eine sehr große Abendportion oder zwei normale Portionen. Mit typischen Produktwerten hat die gesamte Pfanne ungefähr 1.040 kcal; je nach Frischkäse, Parmesan und Hähnchen liegt sie ungefähr um 1.000 kcal."
+  },
+  {
+    "id": 17,
+    "name": "Chili-Gorgonzola-Dinkelnudeln",
+    "duration": 30,
+    "mealCat": "Abendessen",
+    "descCat": "Nudelgericht",
+    "healthy": true,
+    "ingredients": [
+      { "name": "Dinkelnudeln (trocken)", "qty": 160, "unit": "g" },
+      { "name": "Gorgonzola", "qty": 70, "unit": "g" },
+      { "name": "Gestückelte Tomaten", "qty": 400, "unit": "g" },
+      { "name": "Zwiebel", "qty": 100, "unit": "g" },
+      { "name": "Olivenöl", "qty": 5, "unit": "g" },
+      { "name": "Knoblauch", "qty": 1, "unit": "Zehe" },
+      { "name": "Frische Chili", "qty": 1, "unit": "Stück" },
+      { "name": "Schwarzer Pfeffer", "qty": null, "unit": "nach Geschmack" },
+      { "name": "Salz", "qty": null, "unit": "bei Bedarf" }
+    ],
+    "steps": "1. Dinkelnudeln nach Packungsangabe kochen. Vor dem Abgießen etwa 150 ml Nudelwasser auffangen.\n2. Zwiebel würfeln und in 5 g Olivenöl bei mittlerer Hitze glasig braten. Chili und Knoblauch fein hacken, dazugeben und etwa 1 Minute mitbraten.\n3. Gestückelte Tomaten einrühren und die Soße etwa 10 Minuten offen einkochen lassen.\n4. Die Hitze reduzieren und den Gorgonzola in der Tomatensoße schmelzen. Schluckweise Nudelwasser einrühren, bis die gewünschte Cremigkeit erreicht ist.\n5. Nudeln unterheben, mit schwarzem Pfeffer abschmecken und wegen des salzigen Gorgonzolas erst zum Schluss bei Bedarf salzen.\n\nErgibt 2 Portionen. Der gesamte Topf hat mit üblichen Nährwerten ungefähr 1.000 kcal, also etwa 500 kcal pro Portion. Die tatsächlichen Kalorien hängen von den Angaben der verwendeten Produkte ab."
   }
 ]
