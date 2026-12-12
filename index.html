@@ -3,812 +3,3301 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ingrid´s Kochbuch</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Ingrids Kochbuch — Stur &amp; lecker</title>
+    <link rel="icon" href="./icon.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600&display=swap');
         :root {
-            --bordeaux: #722F37;
-            --bordeaux-dark: #4e1d25;
-            --paper: #fffdf9;
-            --paper-shadow: rgba(67, 38, 30, 0.14);
-        }
-        body {
-            background-color: #f4eee7;
-            background-image:
-                radial-gradient(circle at 86% 8%, rgba(255, 248, 224, 0.92) 0, rgba(255, 248, 224, 0) 34rem),
-                radial-gradient(circle at 8% 88%, rgba(114, 47, 55, 0.07) 0, rgba(114, 47, 55, 0) 28rem),
-                linear-gradient(125deg, rgba(255, 255, 255, 0.34), rgba(225, 211, 196, 0.18));
-        }
-        .nav-bar {
-            background: linear-gradient(180deg, #7a3540 0%, #682932 100%);
-            box-shadow: 0 1px 0 rgba(255, 255, 255, 0.16) inset, 0 8px 24px rgba(78, 29, 37, 0.22);
+            --bg-obsidian: #07090c;
+            --bg-slate-900: #0d1116;
+            --bg-slate-800: #131920;
+            --bg-slate-700: #1b232d;
+            --border-subtle: rgba(168, 184, 198, 0.12);
+            --border-strong: rgba(168, 184, 198, 0.22);
+
+            /* Ingrid's Palette: cool Bordeaux, Dark Green, Petrol, Slate on Black */
+            --bordeaux-deep: #481323;
+            --bordeaux: #6e1d35;
+            --bordeaux-soft: #942b4a;
+            --bordeaux-glow: rgba(148, 43, 74, 0.34);
+
+            --petrol-deep: #0b2d38;
+            --petrol: #144d5e;
+            --petrol-soft: #29778c;
+
+            --forest-deep: #0c2b21;
+            --forest: #154736;
+            --forest-soft: #2e7d62;
+
+            --accent-red: #b52a45;
+
+            --text-ivory: #f0ebe3;
+            --text-muted: #9aa6b2;
+            --text-dim: #667381;
+
+            --serif: 'Cormorant Garamond', Georgia, serif;
+            --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
         }
 
-        .main-content {
-            position: relative;
-            min-height: 75vh;
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
         }
-        .recipe-area {
+
+        html {
+            scroll-behavior: smooth;
+            background: var(--bg-obsidian);
+            color: var(--text-ivory);
+            font-family: var(--sans);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at 20% 10%, rgba(110, 29, 53, 0.18), transparent 45%),
+                        radial-gradient(circle at 82% 24%, rgba(20, 77, 94, 0.16), transparent 46%),
+                        radial-gradient(circle at 50% 90%, rgba(21, 71, 54, 0.14), transparent 50%),
+                        var(--bg-obsidian);
+            overflow-x: hidden;
             position: relative;
-            min-height: 400px;
+        }
+
+        /* Fullscreen WebGL2 Background Stage */
+        #bg-webgl {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            display: block;
+        }
+
+        /* Fullscreen WebGL2 3D Page-Curl Transition Overlay */
+        #curl-webgl {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 160;
+            pointer-events: none;
+            display: block;
+            opacity: 0;
+            transition: opacity 0.12s ease;
+        }
+        #curl-webgl.active {
+            opacity: 1;
+        }
+
+        /* Top Glass Navigation */
+        .nav-bar {
+            position: sticky;
+            top: 0;
+            z-index: 60;
+            background: rgba(9, 12, 16, 0.72);
+            backdrop-filter: blur(20px) saturate(140%);
+            -webkit-backdrop-filter: blur(20px) saturate(140%);
+            border-bottom: 1px solid var(--border-subtle);
+            box-shadow: 0 10px 36px rgba(0, 0, 0, 0.45);
+        }
+
+        .nav-inner {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0.9rem 1.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            text-decoration: none;
+            color: var(--text-ivory);
+            cursor: pointer;
+        }
+
+        .brand-emblem {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: linear-gradient(145deg, var(--bordeaux), var(--bordeaux-deep));
+            border: 1px solid rgba(240, 235, 227, 0.18);
+            display: grid;
+            place-items: center;
+            box-shadow: 0 4px 16px rgba(110, 29, 53, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+            font-family: var(--serif);
+            font-weight: 700;
+            font-size: 1.35rem;
+            letter-spacing: -0.04em;
+            color: var(--text-ivory);
+        }
+
+        .brand-text h1 {
+            font-family: var(--serif);
+            font-size: 1.65rem;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+            line-height: 1;
+        }
+
+        .brand-text span {
+            display: block;
+            font-size: 0.68rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-top: 0.22rem;
+        }
+
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            flex-wrap: wrap;
+        }
+
+        .search-wrap {
+            position: relative;
+            width: 270px;
+        }
+
+        .search-wrap i {
+            position: absolute;
+            left: 0.95rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-dim);
+            font-size: 0.82rem;
+            pointer-events: none;
+        }
+
+        .search-input {
+            width: 100%;
+            background: rgba(19, 25, 32, 0.82);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-ivory);
+            padding: 0.62rem 2.2rem 0.62rem 2.45rem;
+            border-radius: 12px;
+            font-family: var(--sans);
+            font-size: 0.86rem;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+
+        .search-input::placeholder {
+            color: var(--text-dim);
+        }
+
+        .search-input:focus {
+            border-color: var(--bordeaux-soft);
+            background: rgba(24, 31, 40, 0.95);
+            box-shadow: 0 0 0 3px rgba(110, 29, 53, 0.28);
+        }
+
+        .search-kbd {
+            position: absolute;
+            right: 0.65rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-family: var(--mono);
+            font-size: 0.68rem;
+            color: var(--text-dim);
+            border: 1px solid var(--border-subtle);
+            padding: 0.08rem 0.38rem;
+            border-radius: 6px;
+            pointer-events: none;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.48rem;
+            padding: 0.62rem 1rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-subtle);
+            background: rgba(22, 29, 37, 0.78);
+            color: var(--text-ivory);
+            font-family: var(--sans);
+            font-size: 0.84rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .btn:hover {
+            background: rgba(31, 41, 52, 0.94);
+            border-color: var(--border-strong);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary {
+            background: linear-gradient(145deg, var(--bordeaux-soft), var(--bordeaux));
+            border-color: rgba(240, 235, 227, 0.18);
+            color: #fff;
+            font-weight: 600;
+            box-shadow: 0 6px 20px rgba(110, 29, 53, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(145deg, #a63455, var(--bordeaux-soft));
+            border-color: rgba(240, 235, 227, 0.3);
+            box-shadow: 0 8px 26px rgba(148, 43, 74, 0.48);
+        }
+
+        .btn-petrol {
+            background: rgba(20, 77, 94, 0.35);
+            border-color: rgba(41, 119, 140, 0.42);
+            color: #c7e6ee;
+        }
+
+        .btn-petrol:hover {
+            background: rgba(20, 77, 94, 0.56);
+            border-color: rgba(41, 119, 140, 0.68);
+        }
+
+        .btn-icon {
+            padding: 0.62rem 0.72rem;
+        }
+
+        .filter-badge {
+            display: none;
+            min-width: 18px;
+            height: 18px;
+            padding: 0 5px;
+            border-radius: 999px;
+            background: var(--accent-red);
+            color: #fff;
+            font-size: 0.7rem;
+            font-weight: 600;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .filter-badge.show {
+            display: inline-flex;
+        }
+
+        /* Main Stage Container */
+        .stage {
+            position: relative;
+            z-index: 10;
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 2.2rem 1.75rem 5rem;
+        }
+
+        /* Hero Section with Interactive 3D WebGL Book */
+        .hero {
+            display: grid;
+            grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+            align-items: center;
+            gap: 2.25rem;
+            padding: 1.5rem 0 2.6rem;
+            border-bottom: 1px solid var(--border-subtle);
+            margin-bottom: 2.25rem;
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.74rem;
+            font-weight: 600;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: #d6859b;
+            margin-bottom: 0.85rem;
+        }
+
+        .hero-eyebrow::before {
+            content: '';
+            width: 24px;
+            height: 1px;
+            background: var(--bordeaux-soft);
+        }
+
+        .hero-title {
+            font-family: var(--serif);
+            font-size: clamp(2.8rem, 5.2vw, 4.4rem);
+            font-weight: 600;
+            line-height: 0.98;
+            letter-spacing: -0.015em;
+            color: var(--text-ivory);
+            margin-bottom: 1rem;
+        }
+
+        .hero-title em {
+            font-style: italic;
+            font-weight: 500;
+            color: #d8c8b8;
+        }
+
+        .hero-subtitle {
+            font-size: 0.98rem;
+            line-height: 1.65;
+            color: var(--text-muted);
+            max-width: 52ch;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.65rem;
+        }
+
+        .hero-stats {
+            display: flex;
+            align-items: center;
+            gap: 1.6rem;
+            flex-wrap: wrap;
+            color: var(--text-muted);
+            font-size: 0.82rem;
+        }
+
+        .stat-item strong {
+            font-family: var(--mono);
+            font-size: 1.05rem;
+            color: var(--text-ivory);
+            margin-right: 0.3rem;
+        }
+
+        /* 3D Book Stage */
+        .book-stage {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 360px;
+        }
+
+        .book-stage-halo {
+            position: absolute;
+            width: 310px;
+            height: 310px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(110, 29, 53, 0.34) 0%, rgba(20, 77, 94, 0.16) 48%, transparent 74%);
+            filter: blur(26px);
+            pointer-events: none;
+        }
+
+        #book-webgl {
+            width: 100%;
+            max-width: 440px;
+            height: 360px;
+            display: block;
+            cursor: grab;
+            touch-action: pan-y;
+            position: relative;
+            z-index: 2;
+        }
+
+        #book-webgl:active {
+            cursor: grabbing;
+        }
+
+        .book-caption {
+            position: relative;
+            z-index: 2;
+            margin-top: -0.35rem;
+            font-size: 0.75rem;
+            letter-spacing: 0.06em;
+            color: var(--text-dim);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .book-caption i {
+            color: var(--bordeaux-soft);
+        }
+
+        /* Quick Filter Bar */
+        .toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+
+        .pill-strip {
+            display: flex;
+            align-items: center;
+            gap: 0.48rem;
+            flex-wrap: wrap;
+        }
+
+        .pill {
+            padding: 0.46rem 0.9rem;
+            border-radius: 999px;
+            border: 1px solid var(--border-subtle);
+            background: rgba(16, 22, 29, 0.72);
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .pill:hover {
+            border-color: var(--border-strong);
+            color: var(--text-ivory);
+            background: rgba(25, 34, 44, 0.9);
+        }
+
+        .pill.active {
+            background: linear-gradient(135deg, rgba(110, 29, 53, 0.88), rgba(72, 19, 35, 0.94));
+            border-color: rgba(214, 133, 155, 0.45);
+            color: #fff;
+            box-shadow: 0 4px 16px rgba(110, 29, 53, 0.34);
+        }
+
+        .pill.healthy-pill.active {
+            background: linear-gradient(135deg, rgba(21, 71, 54, 0.92), rgba(12, 43, 33, 0.96));
+            border-color: rgba(74, 181, 140, 0.45);
+            box-shadow: 0 4px 16px rgba(21, 71, 54, 0.38);
+        }
+
+        .toolbar-meta {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+        }
+
+        .toolbar-meta strong {
+            font-family: var(--mono);
+            color: var(--text-ivory);
+        }
+
+        /* Recipe Cards Grid */
+        #recipe-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.15rem;
         }
 
         .recipe-card {
+            --mx: 50%;
+            --my: 50%;
             position: relative;
-            z-index: 1;
             overflow: hidden;
-            background: linear-gradient(145deg, #fffefb 0%, #fffaf4 100%);
-            border-radius: 1.25rem;
-            box-shadow:
-                0 1px 0 rgba(255, 255, 255, 0.95) inset,
-                0 3px 8px rgba(67, 38, 30, 0.08),
-                0 13px 28px rgba(67, 38, 30, 0.055);
-            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+            border-radius: 18px;
+            padding: 1.4rem 1.45rem 1.35rem 1.7rem;
+            background: linear-gradient(155deg, rgba(20, 27, 35, 0.82), rgba(12, 16, 22, 0.88));
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--border-subtle);
+            cursor: pointer;
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.28s ease,
+                        box-shadow 0.28s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.04);
         }
+
+        /* Subtle Book Spine Stripe */
         .recipe-card::before {
             content: '';
             position: absolute;
             top: 0;
             bottom: 0;
             left: 0;
-            width: 6px;
-            background: linear-gradient(90deg, #5a222a, #7d3942 70%, #93505a);
-            box-shadow: 3px 0 8px rgba(78, 29, 37, 0.16);
+            width: 5px;
+            background: linear-gradient(180deg, var(--bordeaux-soft), var(--bordeaux-deep));
+            box-shadow: 2px 0 14px rgba(110, 29, 53, 0.35);
+            transition: width 0.24s ease;
         }
+
+        .recipe-card.is-healthy::before {
+            background: linear-gradient(180deg, var(--forest-soft), var(--forest-deep));
+            box-shadow: 2px 0 14px rgba(21, 71, 54, 0.45);
+        }
+
+        /* Cursor-following Specular Sheen */
+        .recipe-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(280px circle at var(--mx) var(--my), rgba(214, 133, 155, 0.13), rgba(41, 119, 140, 0.06) 45%, transparent 72%);
+            opacity: 0;
+            transition: opacity 0.28s ease;
+            pointer-events: none;
+        }
+
         .recipe-card:hover {
-            transform: translate3d(2px, -2px, 0) rotate(0.12deg);
-            box-shadow:
-                0 1px 0 rgba(255, 255, 255, 0.95) inset,
-                0 7px 14px rgba(67, 38, 30, 0.10),
-                0 20px 38px rgba(67, 38, 30, 0.075);
+            transform: translateY(-3px);
+            border-color: rgba(214, 133, 155, 0.34);
+            box-shadow: 0 18px 44px rgba(0, 0, 0, 0.52), 0 0 0 1px rgba(148, 43, 74, 0.14);
         }
+
+        .recipe-card.is-healthy:hover {
+            border-color: rgba(74, 181, 140, 0.34);
+        }
+
+        .recipe-card:hover::before {
+            width: 7px;
+        }
+
+        .recipe-card:hover::after {
+            opacity: 1;
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card-title {
+            font-family: var(--serif);
+            font-size: 1.52rem;
+            font-weight: 600;
+            line-height: 1.18;
+            color: var(--text-ivory);
+            letter-spacing: 0.005em;
+        }
+
         .duration-plate {
-            min-width: 4.7rem;
-            padding: 0.55rem 0.75rem 0.48rem;
-            border: 1px solid rgba(114, 47, 55, 0.10);
-            border-radius: 0.9rem;
-            background: linear-gradient(145deg, rgba(114, 47, 55, 0.075), rgba(114, 47, 55, 0.025));
-            box-shadow: 0 1px 2px rgba(78, 29, 37, 0.06) inset, 0 1px 0 rgba(255, 255, 255, 0.7);
+            flex-shrink: 0;
+            min-width: 68px;
+            padding: 0.46rem 0.65rem;
+            border-radius: 12px;
+            background: rgba(11, 15, 20, 0.72);
+            border: 1px solid rgba(168, 184, 198, 0.12);
+            text-align: center;
         }
-        .book-page {
-            box-shadow: 0 10px 30px -15px rgb(0 0 0 / 0.3);
-            border: 1px solid #e5e7eb;
+
+        .duration-plate .num {
+            font-family: var(--mono);
+            font-size: 1.18rem;
+            font-weight: 600;
+            line-height: 1;
+            color: #e4a3b5;
         }
+
+        .duration-plate .lbl {
+            margin-top: 0.22rem;
+            font-size: 0.6rem;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            color: var(--text-dim);
+        }
+
+        .card-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+            padding-top: 0.85rem;
+            border-top: 1px solid rgba(168, 184, 198, 0.08);
+            position: relative;
+            z-index: 1;
+        }
+
+        .tag-group {
+            display: flex;
+            align-items: center;
+            gap: 0.42rem;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.24rem 0.62rem;
+            border-radius: 999px;
+            font-size: 0.73rem;
+            font-weight: 500;
+        }
+
+        .tag-meal {
+            background: rgba(110, 29, 53, 0.34);
+            border: 1px solid rgba(181, 42, 69, 0.35);
+            color: #f0bfd0;
+        }
+
+        .tag-desc {
+            background: rgba(20, 77, 94, 0.28);
+            border: 1px solid rgba(41, 119, 140, 0.3);
+            color: #a9d5e2;
+        }
+
+        .tag-healthy {
+            background: rgba(21, 71, 54, 0.4);
+            border: 1px solid rgba(46, 125, 98, 0.45);
+            color: #9ae0c4;
+        }
+
+        .card-ing-count {
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            color: var(--text-dim);
+        }
+
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 4rem 1.5rem;
+            border-radius: 20px;
+            border: 1px dashed var(--border-strong);
+            background: rgba(15, 20, 26, 0.55);
+            color: var(--text-muted);
+        }
+
+        .empty-state h3 {
+            font-family: var(--serif);
+            font-size: 1.8rem;
+            color: var(--text-ivory);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Modals Backdrop */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 110;
+            background: rgba(4, 6, 9, 0.78);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1.1rem;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+            animation: modalFade 0.24s ease forwards;
+        }
+
+        @keyframes modalFade {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Open Recipe Book Spread */
         .book-spread {
-            max-height: calc(100dvh - 2rem);
+            --page-bg: #12171e;
+            --page-bg-gutter: #0b0e13;
+            --page-text: #efe9e0;
+            --page-muted: #98a4b0;
+            --page-border: rgba(168, 184, 198, 0.14);
+            --page-accent: #d87b95;
+            --page-heading: #f2e8dc;
+            --page-badge-bg: #6e1d35;
+            --page-note-bg: rgba(20, 77, 94, 0.22);
+            --page-note-border: #29778c;
+            --page-check-bg: rgba(21, 71, 54, 0.34);
+
+            width: 100%;
+            max-width: 1120px;
+            max-height: calc(100dvh - 2.2rem);
+            border-radius: 22px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            background: var(--page-bg);
+            border: 1px solid rgba(214, 133, 155, 0.22);
+            box-shadow: 0 36px 90px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.04);
+            transform-origin: center;
+            animation: spreadReveal 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .book-spread.paper-mode {
+            --page-bg: #faf5ec;
+            --page-bg-gutter: #e7ddd0;
+            --page-text: #27211e;
+            --page-muted: #695e58;
+            --page-border: rgba(110, 29, 53, 0.14);
+            --page-accent: #6e1d35;
+            --page-heading: #4a1424;
+            --page-badge-bg: #6e1d35;
+            --page-note-bg: rgba(20, 77, 94, 0.08);
+            --page-note-border: #144d5e;
+            --page-check-bg: rgba(21, 71, 54, 0.12);
+            border-color: rgba(110, 29, 53, 0.3);
+        }
+
+        @keyframes spreadReveal {
+            from { opacity: 0; transform: translateY(10px) scale(0.975); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .spread-header {
+            padding: 1rem 1.5rem;
+            background: linear-gradient(125deg, #4b1425 0%, #2a121c 56%, #102a33 100%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .spread-title-block {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            min-width: 0;
+        }
+
+        .spread-title-block h3 {
+            font-family: var(--serif);
+            font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--text-ivory);
+        }
+
+        .spread-submeta {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-top: 0.32rem;
+            font-size: 0.78rem;
+            color: rgba(240, 235, 227, 0.78);
+        }
+
+        .spread-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            flex-shrink: 0;
+        }
+
+        .spread-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.42rem;
+            padding: 0.48rem 0.78rem;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(255, 255, 255, 0.08);
+            color: #f6f1ea;
+            font-size: 0.78rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.18s ease, border-color 0.18s ease;
+        }
+
+        .spread-btn:hover {
+            background: rgba(255, 255, 255, 0.17);
+            border-color: rgba(255, 255, 255, 0.32);
+        }
+
+        .spread-btn.active {
+            background: rgba(41, 119, 140, 0.52);
+            border-color: rgba(124, 207, 226, 0.55);
+        }
+
+        /* Two-Page Open Book Body */
+        .spread-body {
+            display: grid;
+            grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
             overflow-y: auto;
             overscroll-behavior: contain;
-            box-shadow: 0 34px 80px rgba(32, 13, 15, 0.38), 0 3px 10px rgba(32, 13, 15, 0.18);
-            scrollbar-color: rgba(114, 47, 55, 0.55) rgba(255, 253, 249, 0.55);
-            scrollbar-width: thin;
-        }
-        .book-spread::-webkit-scrollbar {
-            width: 10px;
-        }
-        .book-spread::-webkit-scrollbar-track {
-            background: rgba(255, 253, 249, 0.55);
-        }
-        .book-spread::-webkit-scrollbar-thumb {
-            background: rgba(114, 47, 55, 0.5);
-            border: 3px solid rgba(255, 253, 249, 0.8);
-            border-radius: 999px;
-        }
-        .book-left {
-            border-right: 2px solid #d1d5db;
-            background: linear-gradient(to right, #fffdf8 0%, #fffdf9 78%, #eee7dc 100%);
-            box-shadow: -16px 0 32px rgba(78, 29, 37, 0.04) inset;
-        }
-        .book-right {
-            background: linear-gradient(to left, #fffdf8 0%, #fffdf9 78%, #ece3d8 100%);
-            box-shadow: 16px 0 32px rgba(78, 29, 37, 0.04) inset;
-        }
-        .nav-title {
-            font-family: 'Playfair Display', serif;
-            letter-spacing: -0.02em;
-        }
-        .section-header {
-            font-family: 'Playfair Display', serif;
-        }
-        .recipe-summary {
+            flex: 1;
+            color: var(--page-text);
             position: relative;
-            align-self: flex-end;
         }
-        .vertical-cook {
-            position: fixed;
-            top: 13.5rem;
-            right: max(2rem, calc((100vw - 80rem) / 2 + 2rem));
-            writing-mode: vertical-rl;
-            text-orientation: mixed;
-            color: rgba(114, 47, 55, 0.14);
-            font-family: 'Playfair Display', serif;
-            font-size: 5rem;
+
+        .book-page-left {
+            padding: 2rem 2.2rem;
+            background: linear-gradient(to right, var(--page-bg) 0%, var(--page-bg) 86%, var(--page-bg-gutter) 100%);
+            border-right: 1px solid var(--page-border);
+        }
+
+        .book-page-right {
+            padding: 2rem 2.3rem;
+            background: linear-gradient(to left, var(--page-bg) 0%, var(--page-bg) 88%, var(--page-bg-gutter) 100%);
+        }
+
+        .page-heading-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.3rem;
+        }
+
+        .page-heading {
+            font-family: var(--serif);
+            font-size: 1.78rem;
             font-weight: 700;
-            line-height: 1;
-            letter-spacing: 0.12em;
-            user-select: none;
-            pointer-events: none;
-            z-index: 0;
+            color: var(--page-heading);
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
         }
-        .ingredient-item {
-            transition: all 0.2s ease;
+
+        .page-heading .chapter-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--page-accent);
         }
-        .modal {
-            animation: fadeInScale 0.3s ease forwards;
+
+        /* Portion Scale Stepper */
+        .scale-control {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.25rem 0.35rem;
+            border-radius: 12px;
+            border: 1px solid var(--page-border);
+            background: rgba(127, 127, 127, 0.08);
         }
-        @keyframes fadeInScale {
-            from { opacity: 0; transform: scale(0.95); }
-            to { opacity: 1; transform: scale(1); }
+
+        .scale-control button {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            border: none;
+            background: transparent;
+            color: var(--page-text);
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.16s ease;
         }
-        .print-only {
+
+        .scale-control button:hover {
+            background: rgba(148, 43, 74, 0.22);
+        }
+
+        .scale-readout {
+            font-family: var(--mono);
+            font-size: 0.78rem;
+            font-weight: 600;
+            min-width: 58px;
+            text-align: center;
+            color: var(--page-accent);
+        }
+
+        /* Interactive Ingredients List */
+        .ing-progress {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.74rem;
+            color: var(--page-muted);
+            margin-bottom: 0.75rem;
+        }
+
+        .ing-progress button {
+            background: none;
+            border: none;
+            color: var(--page-accent);
+            font-size: 0.74rem;
+            cursor: pointer;
+            text-decoration: underline;
             display: none;
         }
-        @media print {
-            .no-print { display: none !important; }
-            .print-only { display: block !important; }
+
+        .ing-progress button.show {
+            display: inline;
         }
-        @media (min-width: 641px) and (max-width: 900px) {
-            #recipe-grid {
-                width: calc(100% - 3.75rem);
-                margin-left: 0;
-                margin-right: 3.75rem;
+
+        .ingredients-list {
+            list-style: none;
+        }
+
+        .ingredient-item {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 0.9rem;
+            padding: 0.62rem 0.65rem;
+            margin: 0 -0.65rem;
+            border-bottom: 1px solid var(--page-border);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.18s ease, opacity 0.18s ease;
+            user-select: none;
+        }
+
+        .ingredient-item:last-child {
+            border-bottom: none;
+        }
+
+        .ingredient-item:hover {
+            background: rgba(148, 43, 74, 0.1);
+        }
+
+        .ingredient-item.checked {
+            background: var(--page-check-bg);
+            opacity: 0.62;
+        }
+
+        .ingredient-item.checked .ing-name {
+            text-decoration: line-through;
+        }
+
+        .ing-left {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            min-width: 0;
+        }
+
+        .ing-check {
+            width: 18px;
+            height: 18px;
+            border-radius: 6px;
+            border: 1.5px solid var(--page-border);
+            display: grid;
+            place-items: center;
+            font-size: 0.65rem;
+            color: transparent;
+            flex-shrink: 0;
+            transition: all 0.16s ease;
+        }
+
+        .ingredient-item.checked .ing-check {
+            background: var(--forest-soft);
+            border-color: var(--forest-soft);
+            color: #fff;
+        }
+
+        .ing-name {
+            font-size: 0.92rem;
+            line-height: 1.38;
+        }
+
+        .ing-qty {
+            font-family: var(--mono);
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--page-accent);
+            text-align: right;
+            flex-shrink: 0;
+            max-width: 45%;
+        }
+
+        .ing-footer-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.65rem;
+            margin-top: 1.5rem;
+            padding-top: 1.2rem;
+            border-top: 1px solid var(--page-border);
+        }
+
+        /* Preparation Steps */
+        .steps-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+        }
+
+        .step-item {
+            display: grid;
+            grid-template-columns: 28px 1fr;
+            gap: 0.85rem;
+            align-items: start;
+            padding: 0.65rem 0.75rem;
+            margin: 0 -0.75rem;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background 0.18s ease, opacity 0.18s ease;
+        }
+
+        .step-item:hover {
+            background: rgba(148, 43, 74, 0.08);
+        }
+
+        .step-item.done {
+            opacity: 0.5;
+        }
+
+        .step-item.done .step-text {
+            text-decoration: line-through;
+        }
+
+        .step-num {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: var(--page-badge-bg);
+            color: #fff;
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: grid;
+            place-items: center;
+            margin-top: 0.12rem;
+            flex-shrink: 0;
+        }
+
+        .step-item.done .step-num {
+            background: var(--forest-soft);
+        }
+
+        .step-text {
+            font-size: 0.96rem;
+            line-height: 1.68;
+        }
+
+        .chef-note {
+            margin-top: 1.5rem;
+            padding: 1rem 1.15rem;
+            border-radius: 14px;
+            background: var(--page-note-bg);
+            border-left: 3px solid var(--page-note-border);
+            font-size: 0.88rem;
+            line-height: 1.6;
+        }
+
+        .chef-note-label {
+            display: block;
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--page-note-border);
+            margin-bottom: 0.35rem;
+        }
+
+        .spread-footer {
+            padding: 0.75rem 1.5rem;
+            border-top: 1px solid var(--page-border);
+            background: rgba(10, 14, 19, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            flex-shrink: 0;
+        }
+
+        .book-spread.paper-mode .spread-footer {
+            background: #f0e8dc;
+        }
+
+        .book-spread.paper-mode .btn-petrol {
+            background: rgba(20, 77, 94, 0.12);
+            border-color: rgba(20, 77, 94, 0.38);
+            color: #0b3947;
+        }
+
+        .book-spread.paper-mode .btn-petrol:hover {
+            background: rgba(20, 77, 94, 0.22);
+            border-color: rgba(20, 77, 94, 0.58);
+        }
+
+        .spread-nav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.52rem 0.9rem;
+            border-radius: 10px;
+            border: 1px solid var(--page-border);
+            background: transparent;
+            color: var(--page-text);
+            font-size: 0.82rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.18s ease, border-color 0.18s ease;
+        }
+
+        .spread-nav-btn:hover {
+            background: rgba(148, 43, 74, 0.14);
+            border-color: var(--page-accent);
+        }
+
+        .spread-page-counter {
+            font-family: var(--mono);
+            font-size: 0.76rem;
+            color: var(--page-muted);
+        }
+
+        /* Filter & Add/Edit Dialogs */
+        .dialog-card {
+            width: 100%;
+            max-width: 540px;
+            max-height: calc(100dvh - 2.2rem);
+            overflow-y: auto;
+            border-radius: 22px;
+            padding: 1.8rem;
+            background: linear-gradient(160deg, #151c24, #0d1117);
+            border: 1px solid var(--border-strong);
+            box-shadow: 0 28px 72px rgba(0, 0, 0, 0.72);
+            color: var(--text-ivory);
+        }
+
+        .dialog-card h3 {
+            font-family: var(--serif);
+            font-size: 1.85rem;
+            font-weight: 700;
+            margin-bottom: 1.25rem;
+            color: var(--text-ivory);
+        }
+
+        .field-group {
+            margin-bottom: 1rem;
+        }
+
+        .field-label {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 0.42rem;
+        }
+
+        .field-input, .field-select, .field-textarea {
+            width: 100%;
+            background: rgba(9, 13, 18, 0.86);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 0.68rem 0.9rem;
+            color: var(--text-ivory);
+            font-family: var(--sans);
+            font-size: 0.88rem;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+
+        .field-textarea.mono {
+            font-family: var(--mono);
+            font-size: 0.82rem;
+        }
+
+        .field-input:focus, .field-select:focus, .field-textarea:focus {
+            border-color: var(--bordeaux-soft);
+        }
+
+        .field-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.8rem;
+        }
+
+        .checkbox-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+        }
+
+        .check-tile {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            padding: 0.58rem 0.75rem;
+            border-radius: 11px;
+            background: rgba(9, 13, 18, 0.72);
+            border: 1px solid var(--border-subtle);
+            font-size: 0.84rem;
+            cursor: pointer;
+        }
+
+        .check-tile input {
+            accent-color: var(--bordeaux-soft);
+            width: 15px;
+            height: 15px;
+        }
+
+        .dialog-actions {
+            display: flex;
+            gap: 0.65rem;
+            margin-top: 1.4rem;
+        }
+
+        .dialog-actions .btn {
+            flex: 1;
+            padding: 0.72rem 1rem;
+        }
+
+        .btn-danger {
+            background: rgba(145, 25, 45, 0.28);
+            border-color: rgba(181, 42, 69, 0.5);
+            color: #f5a6b5;
+        }
+
+        .btn-danger:hover {
+            background: rgba(145, 25, 45, 0.48);
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 1.5rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            z-index: 200;
+            padding: 0.68rem 1.2rem;
+            border-radius: 999px;
+            background: rgba(16, 23, 30, 0.94);
+            border: 1px solid rgba(214, 133, 155, 0.4);
+            color: var(--text-ivory);
+            font-size: 0.84rem;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.22s ease, transform 0.22s ease;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Scrollbars */
+        ::-webkit-scrollbar {
+            width: 9px;
+            height: 9px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(10, 14, 19, 0.4);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(148, 43, 74, 0.45);
+            border-radius: 999px;
+        }
+
+        /* Responsive */
+        @media (max-width: 960px) {
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+                padding: 1rem 0 2rem;
+            }
+            .book-stage {
+                min-height: 300px;
+            }
+            #book-webgl {
+                height: 300px;
+            }
+            .spread-body {
+                grid-template-columns: 1fr;
+            }
+            .book-page-left {
+                border-right: none;
+                border-bottom: 1px solid var(--page-border);
+                background: var(--page-bg);
+            }
+            .book-page-right {
+                background: var(--page-bg);
             }
         }
-        @media (max-width: 768px) {
-            .duration-plate { min-width: 4rem; padding-inline: 0.5rem; }
-            .vertical-cook { right: 1rem; font-size: 4rem; }
-        }
-        @media screen and (max-width: 640px) {
-            .vertical-cook { display: none; }
-            .nav-bar > div {
+
+        @media (max-width: 720px) {
+            .nav-inner {
                 flex-direction: column;
                 align-items: stretch;
-                gap: 0.75rem;
-                padding: 0.75rem 1rem;
+                padding: 0.85rem 1rem;
             }
-            .nav-title { font-size: 1.5rem; }
-            .nav-bar > div > div:last-child { flex-wrap: wrap; gap: 0.5rem; }
-            .nav-bar > div > div:last-child > div { flex: 1 0 100%; }
-            .nav-bar button { flex: 1; justify-content: center; min-height: 44px; }
-            .main-content { padding: 1.5rem 1rem; }
-            .recipe-card { padding: 1rem; overflow-wrap: anywhere; }
-            .recipe-card h3 + div { flex-wrap: wrap; row-gap: 0.25rem; }
-            .duration-plate { flex-shrink: 0; margin-left: 0.5rem; }
-            #recipe-modal { padding: 0.5rem; }
-            .book-spread { max-height: calc(100dvh - 1rem); overflow-wrap: anywhere; }
-            .book-spread > :first-child { padding: 0.5rem 0.75rem; gap: 0.5rem; }
-            #modal-recipe-name { font-size: 1.125rem; line-height: 1.25; }
-            #modal-recipe-name + div { flex-wrap: wrap; row-gap: 0.25rem; }
-            .book-spread > :first-child button { min-height: 44px; }
-            .book-spread > :first-child > :last-child { flex-shrink: 0; }
-            .book-spread > :first-child > :last-child button span { max-width: 6ch; }
-            .book-left, .book-right { padding: 1rem; box-shadow: none; background: var(--paper); }
-            .book-left { border-right: 0; }
-            .ingredient-item { gap: 0.75rem; }
-            .ingredient-item span:last-child { flex-shrink: 0; }
-            #filter-modal > div, #add-modal > div {
-                padding: 1rem;
-                max-height: calc(100dvh - 2rem);
-                overflow-y: auto;
-                overscroll-behavior: contain;
+            .search-wrap {
+                width: 100%;
+                flex: 1 0 100%;
             }
-            #add-modal > div > div:last-child { flex-wrap: wrap; gap: 0.5rem; }
+            .nav-controls .btn {
+                flex: 1;
+            }
+            .stage {
+                padding: 1.4rem 1rem 4rem;
+            }
+            #recipe-grid {
+                grid-template-columns: 1fr;
+            }
+            .spread-header {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 0.9rem 1rem;
+            }
+            .spread-actions {
+                width: 100%;
+                justify-content: flex-start;
+            }
+            .book-page-left, .book-page-right {
+                padding: 1.25rem 1.1rem;
+            }
+            .ing-footer-actions {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
-<body class="text-[#2c2522] font-sans">
+<body>
+    <!-- WebGL2 Fullscreen Ambient Fluid & Spice-Dust Stage -->
+    <canvas id="bg-webgl" aria-hidden="true"></canvas>
+
+    <!-- WebGL2 3D Page-Curl Transition Overlay -->
+    <canvas id="curl-webgl" aria-hidden="true"></canvas>
+
     <!-- Top Navigation -->
-    <nav class="nav-bar text-white sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-8 py-5 flex items-center justify-between">
-            <div class="flex items-center gap-x-3">
-                <span class="text-4xl">🍽️</span>
-                <h1 class="nav-title text-3xl font-bold tracking-tight">Ingrid´s Kochbuch</h1>
-            </div>
-            
-            <div class="flex items-center gap-x-4">
-                <!-- Search -->
-                <div class="relative w-72">
-                    <input type="text" id="search-input" 
-                           class="w-full bg-white/10 border border-white/30 text-white placeholder-white/60 pl-11 py-2.5 rounded-2xl focus:outline-none focus:ring-2 focus:ring-white/50 text-sm"
-                           placeholder="Rezept oder Zutat suchen...">
-                    <i class="fa-solid fa-search absolute left-4 top-3.5 text-white/60"></i>
+    <header class="nav-bar">
+        <div class="nav-inner">
+            <div class="brand" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                <div class="brand-emblem">IK</div>
+                <div class="brand-text">
+                    <h1>Ingrids Kochbuch</h1>
+                    <span>Stur &amp; lecker</span>
                 </div>
-                
-                <!-- Filter Button -->
-                <button onclick="showFilterModal()" 
-                        class="flex items-center gap-x-2 bg-white/10 hover:bg-white/20 px-4 py-2.5 rounded-2xl text-sm font-medium transition-all">
-                    <i class="fa-solid fa-filter"></i>
+            </div>
+
+            <div class="nav-controls">
+                <div class="search-wrap">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="search-input" class="search-input" placeholder="Rezept, Zutat oder Kategorie...">
+                    <span class="search-kbd">/</span>
+                </div>
+
+                <button class="btn" onclick="showFilterModal()" title="Nach Mahlzeit oder Kategorie filtern">
+                    <i class="fa-solid fa-sliders"></i>
                     <span>Filter</span>
+                    <span id="filter-badge" class="filter-badge">0</span>
                 </button>
-                
-                <!-- Add Button -->
-                <button onclick="showAddModal()" 
-                        class="flex items-center gap-x-2 bg-white text-[#722F37] hover:bg-[#f8f5f2] px-5 py-2.5 rounded-2xl font-semibold text-sm transition-all active:scale-[0.985]">
+
+                <button class="btn btn-icon" onclick="exportRecipesAsJSON()" title="recipes.json herunterladen">
+                    <i class="fa-solid fa-download"></i>
+                </button>
+
+                <button class="btn btn-primary" onclick="showAddModal()">
                     <i class="fa-solid fa-plus"></i>
                     <span>Rezept</span>
                 </button>
             </div>
         </div>
-    </nav>
+    </header>
 
-    <!-- Main Content with full watermark -->
-    <div class="max-w-7xl mx-auto px-8 py-10 main-content">
-        <div class="flex items-end justify-between mb-8">
+    <!-- Main Stage -->
+    <main class="stage">
+        <!-- Hero with 3D Interactive WebGL Hardcover Book -->
+        <section class="hero">
             <div>
-                <p class="text-[#722F37] text-sm font-semibold tracking-[2px] uppercase">DEINE LIEBLINGSREZEPTE</p>
-                <h2 class="text-4xl font-bold text-[#14532d]">Stur & lecker</h2>
-            </div>
-            <div class="recipe-summary text-sm text-[#6b625e]">
-                <span id="recipe-count">0</span> Rezepte
-                <span class="vertical-cook" aria-hidden="true">COOK</span>
-            </div>
-        </div>
+                <div class="hero-eyebrow">Deine Lieblingsrezepte</div>
+                <h2 class="hero-title">Stur, warm <em>&amp;</em> verdammt lecker.</h2>
+                <p class="hero-subtitle">
+                    Schmorgerichte, Pfannen, Eintöpfe und erprobte Lieblingsrezepte – ohne Reklame, ohne Lebensgeschichte vor den Zutaten. Direkt aufschlagen und loskochen.
+                </p>
 
-        <!-- Recipe Grid -->
-        <div class="recipe-area">
-            <div id="recipe-grid" class="grid grid-cols-1 gap-4 max-w-3xl mx-auto">
-                <!-- Populated by JS -->
-            </div>
-        </div>
-    </div>
-
-    <!-- Filter Modal -->
-    <div id="filter-modal" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-[110] p-4" onclick="if (event.target.id === 'filter-modal') hideFilterModal()">
-        <div onclick="event.stopImmediatePropagation()" class="bg-white w-full max-w-md rounded-3xl p-8 shadow-xl">
-            <h3 class="text-2xl font-bold mb-6 text-[#722F37]">Filter</h3>
-            
-            <div class="space-y-6">
-                <!-- Meal Categories -->
-                <div>
-                    <p class="text-xs font-semibold text-[#6b625e] mb-3 tracking-widest">MAHLZEIT</p>
-                    <div id="meal-filters" class="grid grid-cols-2 gap-2">
-                        <!-- Checkboxes added by JS -->
-                    </div>
+                <div class="hero-actions">
+                    <button class="btn btn-primary" onclick="openRandomRecipe()">
+                        <i class="fa-solid fa-book-open"></i>
+                        <span>Zufallsrezept aufschlagen</span>
+                    </button>
+                    <button class="btn btn-petrol" onclick="document.getElementById('rezepte-anker').scrollIntoView({behavior:'smooth'})">
+                        <i class="fa-solid fa-arrow-down"></i>
+                        <span>Alle Rezepte</span>
+                    </button>
                 </div>
-                
-                <!-- Desc Categories -->
-                <div>
-                    <p class="text-xs font-semibold text-[#6b625e] mb-3 tracking-widest">KATEGORIE</p>
-                    <div id="desc-filters" class="grid grid-cols-2 gap-2">
-                        <!-- Checkboxes added by JS -->
-                    </div>
+
+                <div class="hero-stats">
+                    <div class="stat-item"><strong id="stat-total">0</strong> Rezepte</div>
+                    <div class="stat-item"><strong id="stat-healthy">0</strong> besonders gesund</div>
+                    <div class="stat-item"><strong id="stat-fast">0</strong> unter 35 Min.</div>
                 </div>
             </div>
-            
-            <div class="flex gap-x-3 mt-8">
-                <button onclick="clearFilters()" class="flex-1 py-3 text-sm font-medium border border-[#d1d5db] rounded-2xl hover:bg-[#f8f5f2]">Zurücksetzen</button>
-                <button onclick="applyFilters()" class="flex-1 py-3 bg-[#722F37] text-white text-sm font-semibold rounded-2xl hover:bg-[#5a252b]">Anwenden</button>
-            </div>
-        </div>
-    </div>
 
-    <!-- Recipe Detail Modal (Book View) -->
-    <div id="recipe-modal" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-[100] p-4" onclick="if (event.target.id === 'recipe-modal') closeModal()">
-        <div onclick="event.stopImmediatePropagation()" class="book-spread bg-white w-full max-w-5xl rounded-3xl modal">
-            <!-- Modal Header -->
-            <div class="sticky top-0 z-10 px-8 py-5 border-b flex items-center justify-between bg-[#722F37] text-white">
-                <div class="flex items-center gap-x-4">
-                    <button onclick="closeModal()" class="text-white/70 hover:text-white transition-colors">
-                        <i class="fa-solid fa-arrow-left text-xl"></i>
+            <div class="book-stage">
+                <div class="book-stage-halo"></div>
+                <canvas id="book-webgl" aria-label="Interaktives 3D-Kochbuch – klicken für ein Zufallsrezept"></canvas>
+                <div class="book-caption">
+                    <i class="fa-solid fa-cube"></i>
+                    <span>Ziehen zum Drehen · Klicken zum Aufschlagen</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Filter Pills & Count -->
+        <section id="rezepte-anker" class="toolbar">
+            <div class="pill-strip" id="quick-pills">
+                <!-- Populated dynamically -->
+            </div>
+            <div class="toolbar-meta">
+                <span><strong id="recipe-count">0</strong> angezeigt</span>
+            </div>
+        </section>
+
+        <!-- Recipe Cards Grid -->
+        <section id="recipe-grid" aria-live="polite">
+            <!-- Populated by JS -->
+        </section>
+    </main>
+
+    <!-- Recipe Detail Modal (Two-Page Book Spread) -->
+    <div id="recipe-modal" class="modal-backdrop" onclick="if (event.target.id === 'recipe-modal') closeModal()">
+        <article id="book-spread" class="book-spread" onclick="event.stopPropagation()">
+            <div class="spread-header">
+                <div class="spread-title-block">
+                    <button class="spread-btn" onclick="closeModal()" title="Schließen (Esc)">
+                        <i class="fa-solid fa-arrow-left"></i>
                     </button>
                     <div>
-                        <h3 id="modal-recipe-name" class="font-bold text-2xl"></h3>
-                        <div class="flex items-center gap-x-3 text-sm text-white/70 mt-0.5">
+                        <h3 id="modal-recipe-name"></h3>
+                        <div class="spread-submeta">
                             <span id="modal-duration"></span>
-                            <span class="px-2.5 py-0.5 bg-white/20 rounded-full text-xs" id="modal-meal-cat"></span>
-                            <span id="modal-healthy" class="px-2.5 py-0.5 bg-emerald-500/80 text-white rounded-full text-xs hidden">🌿 Gesund</span>
+                            <span>•</span>
+                            <span id="modal-meal-cat"></span>
+                            <span id="modal-desc-cat"></span>
+                            <span id="modal-healthy" class="tag tag-healthy" style="display:none;">🌿 Gesund</span>
                         </div>
                     </div>
                 </div>
-                <div class="flex items-center gap-x-2">
-                    <button onclick="editRecipe(currentRecipeId)" class="flex items-center gap-x-2 rounded-xl border border-white/25 bg-white/10 px-3.5 py-2 text-sm font-semibold text-white/90 shadow-sm transition-all hover:bg-white/20 hover:text-white active:translate-y-px" title="Rezept bearbeiten">
-                        <i class="fa-solid fa-pen-to-square"></i>
-                        <span>Rezept bearbeiten</span>
+
+                <div class="spread-actions">
+                    <button id="theme-toggle-btn" class="spread-btn" onclick="toggleBookPaperMode()" title="Zwischen dunklem Schiefer und warmem Buchpapier wechseln">
+                        <i class="fa-solid fa-sun"></i>
+                        <span>Papier</span>
                     </button>
-                    <button onclick="closeModal()" class="text-white/60 hover:text-white">
-                        <i class="fa-solid fa-times text-2xl"></i>
+                    <button id="wakelock-btn" class="spread-btn" onclick="toggleWakeLock()" title="Bildschirm beim Kochen wach halten">
+                        <i class="fa-solid fa-eye"></i>
+                        <span>Wach</span>
+                    </button>
+                    <button class="spread-btn" onclick="editRecipe(currentRecipeId)" title="Rezept bearbeiten">
+                        <i class="fa-solid fa-pen"></i>
+                        <span>Bearbeiten</span>
+                    </button>
+                    <button class="spread-btn" onclick="closeModal()" title="Schließen">
+                        <i class="fa-solid fa-xmark"></i>
                     </button>
                 </div>
             </div>
 
-            <div class="flex flex-col lg:flex-row">
+            <div class="spread-body">
                 <!-- Left Page: Ingredients -->
-                <div class="book-left w-full lg:w-1/2 p-8 lg:p-10">
-                    <div class="flex items-center justify-between mb-6">
-                        <h4 class="section-header text-2xl font-bold text-[#722F37]">Zutaten</h4>
-                        
-                        <!-- Portion Calculator -->
-                        <div class="flex items-center gap-x-2 bg-[#f8f5f2] px-3 py-1.5 rounded-2xl border border-[#722F37]/10">
-                            <label class="text-xs font-medium text-[#6b625e]">Portionen</label>
-                            <input type="number" id="portion-input" value="4" min="1" 
-                                   class="w-14 text-center bg-white border border-[#722F37]/20 rounded-xl py-1 text-sm font-semibold focus:outline-none focus:border-[#722F37]"
-                                   oninput="updateIngredientQuantities()">
+                <div class="book-page-left">
+                    <div class="page-heading-row">
+                        <h4 class="page-heading"><span class="chapter-dot"></span>Zutaten</h4>
+                        <div class="scale-control" title="Mengen skalieren">
+                            <button type="button" onclick="adjustScale(-0.5)" aria-label="Weniger">−</button>
+                            <span id="scale-readout" class="scale-readout">1× Orig.</span>
+                            <button type="button" onclick="adjustScale(0.5)" aria-label="Mehr">+</button>
                         </div>
                     </div>
-                    
-                    <ul id="ingredients-list" class="space-y-3 text-sm">
-                        <!-- Populated by JS -->
-                    </ul>
-                    
-                    <div class="mt-8 pt-6 border-t border-[#722F37]/10">
-                        <button onclick="printShoppingList()" 
-                                class="w-full flex items-center justify-center gap-x-2 bg-[#722F37] hover:bg-[#5a252b] text-white py-3 rounded-2xl font-semibold text-sm transition-all">
+
+                    <div class="ing-progress">
+                        <span id="ing-progress-text">Antippen zum Abhaken beim Kochen</span>
+                        <button id="ing-reset-btn" onclick="resetRecipeChecks()">Zurücksetzen</button>
+                    </div>
+
+                    <ul id="ingredients-list" class="ingredients-list"></ul>
+
+                    <div class="ing-footer-actions">
+                        <button class="btn btn-primary" onclick="printShoppingList()">
                             <i class="fa-solid fa-print"></i>
-                            <span>Einkaufsliste drucken</span>
+                            <span>Drucken</span>
+                        </button>
+                        <button class="btn btn-petrol" onclick="copyIngredientsToClipboard()">
+                            <i class="fa-regular fa-copy"></i>
+                            <span>Zutaten kopieren</span>
                         </button>
                     </div>
                 </div>
 
                 <!-- Right Page: Preparation -->
-                <div class="book-right w-full lg:w-1/2 p-8 lg:p-10 border-t lg:border-t-0 lg:border-l border-[#722F37]/10">
-                    <h4 class="section-header text-2xl font-bold text-[#722F37] mb-6">Zubereitung</h4>
-                    <ol id="steps-list" class="space-y-4 text-[15px] leading-relaxed text-[#3f3734]">
-                        <!-- Populated by JS -->
-                    </ol>
+                <div class="book-page-right">
+                    <div class="page-heading-row">
+                        <h4 class="page-heading"><span class="chapter-dot"></span>Zubereitung</h4>
+                    </div>
+                    <ol id="steps-list" class="steps-list"></ol>
+                    <div id="chef-note-box" class="chef-note" style="display:none;">
+                        <span class="chef-note-label">Notiz aus der Küche</span>
+                        <div id="chef-note-text"></div>
+                    </div>
                 </div>
             </div>
 
-            <div class="px-8 py-4 bg-[#f8f5f2] border-t flex justify-end">
-                <button onclick="closeModal()" class="px-6 py-2 text-sm font-medium text-[#6b625e] hover:text-[#2c2522]">Schließen</button>
+            <div class="spread-footer">
+                <button class="spread-nav-btn" onclick="stepRecipe(-1)">
+                    <i class="fa-solid fa-chevron-left"></i>
+                    <span>Vorheriges</span>
+                </button>
+                <span id="spread-page-counter" class="spread-page-counter"></span>
+                <button class="spread-nav-btn" onclick="stepRecipe(1)">
+                    <span>Nächstes</span>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+        </article>
+    </div>
+
+    <!-- Filter Modal -->
+    <div id="filter-modal" class="modal-backdrop" onclick="if (event.target.id === 'filter-modal') hideFilterModal()">
+        <div class="dialog-card" onclick="event.stopPropagation()">
+            <h3>Rezepte filtern</h3>
+            <div class="field-group">
+                <span class="field-label">Mahlzeit</span>
+                <div id="meal-filters" class="checkbox-grid"></div>
+            </div>
+            <div class="field-group" style="margin-top: 1.25rem;">
+                <span class="field-label">Kategorie</span>
+                <div id="desc-filters" class="checkbox-grid"></div>
+            </div>
+            <div class="dialog-actions">
+                <button class="btn" onclick="clearFilters()">Zurücksetzen</button>
+                <button class="btn btn-primary" onclick="applyFilters()">Anwenden</button>
             </div>
         </div>
     </div>
 
-    <!-- Add Recipe Modal -->
-    <div id="add-modal" class="hidden fixed inset-0 bg-black/60 flex items-center justify-center z-[110] p-4" onclick="if (event.target.id === 'add-modal') hideAddModal()">
-        <div onclick="event.stopImmediatePropagation()" class="bg-white w-full max-w-lg rounded-3xl p-8 shadow-xl">
-            <h3 class="text-2xl font-bold mb-6 text-[#722F37]">Neues Rezept</h3>
-            
-            <div class="space-y-5">
+    <!-- Add / Edit Recipe Modal -->
+    <div id="add-modal" class="modal-backdrop" onclick="if (event.target.id === 'add-modal') hideAddModal()">
+        <div class="dialog-card" onclick="event.stopPropagation()">
+            <h3 id="add-modal-title">Neues Rezept</h3>
+
+            <div class="field-group">
+                <label class="field-label" for="new-name">Rezeptname</label>
+                <input type="text" id="new-name" class="field-input" placeholder="z. B. Mein Wintergulasch">
+            </div>
+
+            <div class="field-grid-2 field-group">
                 <div>
-                    <label class="block text-xs font-semibold text-[#6b625e] mb-1.5">REZEPTNAME</label>
-                    <input type="text" id="new-name" class="w-full border border-[#d1d5db] rounded-2xl px-4 py-3 text-sm focus:outline-none focus:border-[#722F37]" placeholder="z.B. Mein Gulasch">
+                    <label class="field-label" for="new-duration">Kochdauer (Min.)</label>
+                    <input type="number" id="new-duration" class="field-input" value="45" min="1">
                 </div>
-                
-                <div class="grid grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-xs font-semibold text-[#6b625e] mb-1.5">KOCHDAUER (Min.)</label>
-                        <input type="number" id="new-duration" class="w-full border border-[#d1d5db] rounded-2xl px-4 py-3 text-sm" value="120">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-[#6b625e] mb-1.5">MAHLZEIT</label>
-                        <select id="new-meal-cat" class="w-full border border-[#d1d5db] rounded-2xl px-4 py-3 text-sm">
-                            <option>Frühstück</option>
-                            <option>Mittagessen</option>
-                            <option>Abendessen</option>
-                        </select>
-                    </div>
-                </div>
-                
                 <div>
-                    <label class="block text-xs font-semibold text-[#6b625e] mb-1.5">KATEGORIE</label>
-                    <select id="new-desc-cat" class="w-full border border-[#d1d5db] rounded-2xl px-4 py-3 text-sm">
-                        <option>Eintopf</option>
-                        <option>Hauptgericht</option>
-                        <option>Nachtisch</option>
+                    <label class="field-label" for="new-meal-cat">Mahlzeit</label>
+                    <select id="new-meal-cat" class="field-select">
+                        <option>Frühstück</option>
+                        <option>Mittagessen</option>
+                        <option selected>Abendessen</option>
                         <option>Backen</option>
-                        <option>Suppe</option>
-                        <option>Süßspeise</option>
-                        <option>Fisch</option>
-                        <option>Fleisch</option>
-                        <option>Dessert</option>
                         <option>Beilage</option>
-                        <option>Salat</option>
                     </select>
                 </div>
-                
-                <div>
-                    <label class="flex items-center gap-x-2 text-xs font-semibold text-[#6b625e] mb-1.5">
-                        <input type="checkbox" id="new-healthy" class="accent-[#722F37]">
-                        <span>Besonders gesund 🌿</span>
-                    </label>
-                </div>
-                
-                <div>
-                    <label class="block text-xs font-semibold text-[#6b625e] mb-1.5">ZUTATEN (eine pro Zeile, Format: Menge Einheit Name)</label>
-                    <textarea id="new-ingredients" rows="4" class="w-full border border-[#d1d5db] rounded-2xl px-4 py-3 text-sm font-mono" placeholder="500 g Rindfleisch
-2 Stück Zwiebeln
-..."></textarea>
-                </div>
-                
-                <div>
-                    <label class="block text-xs font-semibold text-[#6b625e] mb-1.5">ZUBEREITUNG (Schritt für Schritt)</label>
-                    <textarea id="new-steps" rows="5" class="w-full border border-[#d1d5db] rounded-2xl px-4 py-3 text-sm" placeholder="1. Zwiebeln schneiden..."></textarea>
-                </div>
             </div>
-            
-            <div class="flex gap-x-3 mt-8">
-                <button onclick="deleteCurrentRecipe()" class="flex-1 py-3 text-sm font-medium border border-red-300 text-red-600 rounded-2xl hover:bg-red-50 hidden" id="delete-btn">Löschen</button>
-                <button onclick="hideAddModal()" class="flex-1 py-3 text-sm font-medium border border-[#d1d5db] rounded-2xl hover:bg-[#f8f5f2]">Abbrechen</button>
-                <button onclick="addNewRecipe()" class="flex-1 py-3 bg-[#722F37] text-white text-sm font-semibold rounded-2xl hover:bg-[#5a252b]" id="save-btn">Speichern</button>
+
+            <div class="field-group">
+                <label class="field-label" for="new-desc-cat">Kategorie</label>
+                <select id="new-desc-cat" class="field-select">
+                    <option>Hauptgericht</option>
+                    <option>Schmorgericht</option>
+                    <option>Eintopf</option>
+                    <option>Auflauf</option>
+                    <option>Nudelgericht</option>
+                    <option>Suppe</option>
+                    <option>Backen</option>
+                    <option>Kekse</option>
+                    <option>Süßspeise</option>
+                    <option>Dessert</option>
+                    <option>Beilage</option>
+                    <option>Dip / Soße</option>
+                    <option>Salat</option>
+                    <option>Fisch</option>
+                    <option>Fleisch</option>
+                </select>
+            </div>
+
+            <div class="field-group">
+                <label class="check-tile">
+                    <input type="checkbox" id="new-healthy">
+                    <span>Besonders gesund 🌿</span>
+                </label>
+            </div>
+
+            <div class="field-group">
+                <label class="field-label" for="new-ingredients">Zutaten (eine pro Zeile: Menge Einheit Name — oder Name · nach Geschmack)</label>
+                <textarea id="new-ingredients" rows="5" class="field-textarea mono" placeholder="500 g Rindfleisch&#10;2 Stück Zwiebeln&#10;Salz | nach Geschmack"></textarea>
+            </div>
+
+            <div class="field-group">
+                <label class="field-label" for="new-steps">Zubereitung (ein Schritt pro Zeile; Leerzeile + Text für Küchennotiz)</label>
+                <textarea id="new-steps" rows="5" class="field-textarea" placeholder="Zwiebeln fein würfeln...&#10;Fleisch scharf anbraten..."></textarea>
+            </div>
+
+            <div class="dialog-actions">
+                <button id="delete-btn" class="btn btn-danger" style="display:none;" onclick="deleteCurrentRecipe()">Löschen</button>
+                <button class="btn" onclick="hideAddModal()">Abbrechen</button>
+                <button id="save-btn" class="btn btn-primary" onclick="addNewRecipe()">Speichern</button>
             </div>
         </div>
     </div>
 
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
     <script>
-        // Tailwind script
-        function initializeTailwind() {
-            document.documentElement.style.setProperty('--accent', '#722F37');
+    /* =========================================================================
+       1. WEBGL2 ENGINE A — AMBIENT SLATE / BORDEAUX / PETROL / FOREST FLUID
+          + FLOATING SPICE-EMBER PARTICLES
+       ========================================================================= */
+    const AmbientStage = (() => {
+        const canvas = document.getElementById('bg-webgl');
+        let gl = null;
+        let progFluid = null, progDust = null;
+        let vaoFluid = null, vaoDust = null;
+        let uFluid = {}, uDust = {};
+        let mouseX = 0.5, mouseY = 0.5, targetX = 0.5, targetY = 0.5;
+        let scrollY = 0, targetScroll = 0;
+        let rafId = null;
+        let startTime = performance.now();
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const DUST_COUNT = 56;
+
+        function compile(type, src) {
+            const s = gl.createShader(type);
+            gl.shaderSource(s, src);
+            gl.compileShader(s);
+            if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+                console.warn('BG shader error:', gl.getShaderInfoLog(s));
+                gl.deleteShader(s);
+                return null;
+            }
+            return s;
         }
 
-        let recipes = [];
-        let currentRecipeId = null;
-        let editingId = null;
-        let currentPortions = 4;
-        let activeFilters = { meal: [], desc: [] };
+        function link(vsSrc, fsSrc) {
+            const vs = compile(gl.VERTEX_SHADER, vsSrc);
+            const fs = compile(gl.FRAGMENT_SHADER, fsSrc);
+            if (!vs || !fs) return null;
+            const p = gl.createProgram();
+            gl.attachShader(p, vs);
+            gl.attachShader(p, fs);
+            gl.linkProgram(p);
+            if (!gl.getProgramParameter(p, gl.LINK_STATUS)) {
+                console.warn('BG link error:', gl.getProgramInfoLog(p));
+                return null;
+            }
+            return p;
+        }
 
-        async function loadRecipes() {
+        function resize() {
+            if (!gl) return;
+            const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+            const w = Math.floor(window.innerWidth * dpr);
+            const h = Math.floor(window.innerHeight * dpr);
+            if (canvas.width !== w || canvas.height !== h) {
+                canvas.width = w;
+                canvas.height = h;
+                gl.viewport(0, 0, w, h);
+            }
+        }
+
+        function init() {
             try {
-                const response = await fetch('./recipes.json');
-                if (!response.ok) {
-                    throw new Error('Konnte recipes.json nicht laden: ' + response.status);
+                gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false, powerPreference: 'high-performance' });
+            } catch (e) { gl = null; }
+            if (!gl) return;
+
+            const fluidVS = `#version 300 es
+            out vec2 vUv;
+            void main() {
+                vec2 pos = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2);
+                vUv = pos;
+                gl_Position = vec4(pos * 2.0 - 1.0, 0.0, 1.0);
+            }`;
+
+            const fluidFS = `#version 300 es
+            precision highp float;
+            in vec2 vUv;
+            out vec4 fragColor;
+
+            uniform vec2 uRes;
+            uniform float uTime;
+            uniform vec2 uMouse;
+            uniform float uScroll;
+
+            float hash(vec2 p) {
+                p = fract(p * vec2(123.34, 456.21));
+                p += dot(p, p + 45.32);
+                return fract(p.x * p.y);
+            }
+
+            float noise(vec2 p) {
+                vec2 i = floor(p);
+                vec2 f = fract(p);
+                f = f * f * (3.0 - 2.0 * f);
+                float a = hash(i);
+                float b = hash(i + vec2(1.0, 0.0));
+                float c = hash(i + vec2(0.0, 1.0));
+                float d = hash(i + vec2(1.0, 1.0));
+                return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+            }
+
+            float fbm(vec2 p) {
+                float v = 0.0;
+                float a = 0.5;
+                mat2 rot = mat2(0.80, -0.60, 0.60, 0.80);
+                for (int i = 0; i < 4; i++) {
+                    v += a * noise(p);
+                    p = rot * p * 2.02 + vec2(1.7, 9.2);
+                    a *= 0.5;
                 }
-                recipes = await response.json();
-            } catch (error) {
-                console.error('Fehler beim Laden der Rezepte:', error);
-                recipes = [];
-            }
-            renderGrid();
-        }
-
-        function getUniqueCategories(type) {
-            const cats = new Set();
-            recipes.forEach(r => cats.add(type === 'meal' ? r.mealCat : r.descCat));
-            return Array.from(cats).sort();
-        }
-
-        function renderGrid(filteredRecipes = null) {
-            const grid = document.getElementById('recipe-grid');
-            grid.innerHTML = '';
-            
-            let toShow = filteredRecipes || recipes;
-            
-            // Apply category filters if active
-            if (activeFilters.meal.length > 0 || activeFilters.desc.length > 0) {
-                toShow = toShow.filter(r => {
-                    const mealMatch = activeFilters.meal.length === 0 || activeFilters.meal.includes(r.mealCat);
-                    const descMatch = activeFilters.desc.length === 0 || activeFilters.desc.includes(r.descCat);
-                    return mealMatch && descMatch;
-                });
-            }
-            
-            document.getElementById('recipe-count').textContent = toShow.length;
-            
-            toShow.forEach(recipe => {
-                const card = document.createElement('div');
-                card.className = `recipe-card border border-[#722F37]/10 p-6 cursor-pointer hover:border-[#722F37]/25`;
-                card.innerHTML = `
-                    <div class="flex justify-between items-start">
-                        <div class="flex-1">
-                            <h3 class="font-bold text-xl leading-tight">${recipe.name}</h3>
-                            <div class="flex items-center gap-x-2 mt-3">
-                                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-[#722F37]/10 text-[#722F37]">
-                                    ${recipe.mealCat}
-                                </span>
-                                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-[#722F37]/5 text-[#6b625e]">
-                                    ${recipe.descCat}
-                                </span>
-                                ${recipe.healthy ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-700">🌿</span>` : ''}
-                            </div>
-                        </div>
-                        <div class="duration-plate text-center ml-4">
-                            <div class="text-2xl font-bold leading-none text-[#722F37]">${recipe.duration}</div>
-                            <div class="mt-1 text-[9px] font-semibold tracking-[0.13em] text-[#6b625e]">MINUTEN</div>
-                        </div>
-                    </div>
-                `;
-                card.onclick = () => openRecipeModal(recipe.id);
-                grid.appendChild(card);
-            });
-        }
-
-        function openRecipeModal(id) {
-            currentRecipeId = id;
-            const recipe = recipes.find(r => r.id === id);
-            if (!recipe) return;
-
-            document.getElementById('modal-recipe-name').textContent = recipe.name;
-            document.getElementById('modal-duration').innerHTML = `<i class="fa-solid fa-clock mr-1"></i> ${recipe.duration} Min`;
-            document.getElementById('modal-meal-cat').textContent = recipe.mealCat;
-            const healthySpan = document.getElementById('modal-healthy');
-            if (recipe.healthy) {
-                healthySpan.classList.remove('hidden');
-            } else {
-                healthySpan.classList.add('hidden');
+                return v;
             }
 
-            currentPortions = 4;
-            document.getElementById('portion-input').value = 4;
-            renderIngredients(recipe);
+            void main() {
+                vec2 aspect = vec2(uRes.x / max(uRes.y, 1.0), 1.0);
+                vec2 uv = (vUv - 0.5) * aspect;
+                vec2 m = (uMouse - 0.5) * aspect;
 
-            const stepsList = document.getElementById('steps-list');
-            stepsList.innerHTML = '';
-            recipe.steps.split('\n').forEach((step, index) => {
-                if (step.trim()) {
-                    const li = document.createElement('li');
-                    li.className = 'pl-6 relative';
-                    li.innerHTML = `
-                        <span class="absolute left-0 top-0.5 w-5 h-5 flex items-center justify-center bg-[#722F37] text-white text-xs rounded-full font-bold">${index + 1}</span>
-                        ${step.trim()}
-                    `;
-                    stepsList.appendChild(li);
-                }
-            });
+                float t = uTime * 0.065;
+                vec2 p = uv * 1.65 + vec2(0.0, -uScroll * 0.14);
 
-            document.getElementById('recipe-modal').classList.remove('hidden');
-            document.getElementById('recipe-modal').classList.add('flex');
-            document.body.style.overflow = 'hidden';
-        }
+                // Subtle domain warp for velvety wine/petrol smoke on dark slate
+                vec2 q = vec2(
+                    fbm(p + vec2(t * 0.8, -t * 0.5)),
+                    fbm(p + vec2(-t * 0.6 + 5.2, t * 0.7 + 1.3))
+                );
+                vec2 r = vec2(
+                    fbm(p + 1.9 * q + vec2(1.7, 9.2) + 0.35 * t + (m - uv) * 0.12),
+                    fbm(p + 1.9 * q + vec2(8.3, 2.8) - 0.28 * t)
+                );
+                float f = fbm(p + 1.65 * r);
 
-        function editRecipe(id) {
-            editingId = id;
-            const recipe = recipes.find(r => r.id === id);
-            if (!recipe) return;
+                // Ingrid's signature cool dark palette
+                vec3 obsidian = vec3(0.024, 0.030, 0.039);
+                vec3 slate    = vec3(0.072, 0.095, 0.118);
+                vec3 bordeaux = vec3(0.395, 0.088, 0.185);
+                vec3 petrol   = vec3(0.045, 0.235, 0.292);
+                vec3 forest   = vec3(0.048, 0.195, 0.142);
+                vec3 wineGlow = vec3(0.560, 0.125, 0.225);
 
-            closeModal();
+                vec3 col = mix(obsidian, slate, smoothstep(0.18, 0.78, f));
+                col = mix(col, bordeaux, smoothstep(0.28, 0.84, q.x * 0.75 + r.y * 0.45) * 0.52);
+                col = mix(col, petrol,   smoothstep(0.34, 0.88, q.y * 0.80 + f * 0.35) * 0.44);
+                col = mix(col, forest,   smoothstep(0.42, 0.90, r.x * 0.90) * 0.36);
 
-            document.getElementById('new-name').value = recipe.name;
-            document.getElementById('new-duration').value = recipe.duration;
-            document.getElementById('new-meal-cat').value = recipe.mealCat;
-            document.getElementById('new-desc-cat').value = recipe.descCat;
-            document.getElementById('new-healthy').checked = recipe.healthy || false;
+                // Fine silky contour ridge
+                float ridge = pow(clamp(1.0 - abs(f - 0.54) * 4.5, 0.0, 1.0), 3.0);
+                col += wineGlow * ridge * 0.14;
 
-            let ingText = recipe.ingredients.map(i => `${i.qty} ${i.unit} ${i.name}`).join('\n');
-            document.getElementById('new-ingredients').value = ingText;
-            document.getElementById('new-steps').value = recipe.steps;
+                // Soft cursor candlelight sheen on slate
+                float md = length(uv - m);
+                float cursorPool = exp(-md * md * 4.2);
+                col += mix(bordeaux, petrol, 0.38) * cursorPool * 0.26;
 
-            document.getElementById('save-btn').textContent = 'Aktualisieren';
-            document.getElementById('delete-btn').classList.remove('hidden');
+                // Deep cinematic vignette
+                float vig = smoothstep(1.22, 0.18, length((vUv - 0.5) * vec2(1.15, 1.0)));
+                col *= (0.46 + 0.54 * vig);
 
-            showAddModal();
-        }
+                // Micro slate grain to prevent banding
+                float grain = (hash(gl_FragCoord.xy + fract(uTime * 13.7)) - 0.5) * 0.018;
+                col += grain;
 
-        function deleteCurrentRecipe() {
-            if (!editingId) return;
-            if (confirm('Rezept wirklich löschen?')) {
-                recipes = recipes.filter(r => r.id !== editingId);
-                renderGrid();
-                hideAddModal();
-                resetAddModal();
-            }
-        }
+                fragColor = vec4(max(col, 0.0), 1.0);
+            }`;
 
-        function resetAddModal() {
-            editingId = null;
-            document.getElementById('save-btn').textContent = 'Speichern';
-            document.getElementById('delete-btn').classList.add('hidden');
-            document.getElementById('new-name').value = '';
-            document.getElementById('new-ingredients').value = '';
-            document.getElementById('new-steps').value = '';
-            document.getElementById('new-healthy').checked = false;
-        }
+            const dustVS = `#version 300 es
+            layout(location = 0) in vec4 aSeed;
+            uniform float uTime;
+            uniform vec2 uMouse;
+            uniform vec2 uRes;
+            out float vAlpha;
+            out float vHue;
 
-        function renderIngredients(recipe) {
-            const list = document.getElementById('ingredients-list');
-            list.innerHTML = '';
-            const scale = currentPortions / 4;
-            recipe.ingredients.forEach((ing, index) => {
-                const scaledQty = (ing.qty * scale).toFixed(1);
-                const li = document.createElement('li');
-                li.className = 'ingredient-item flex justify-between py-2 border-b border-[#722F37]/10 last:border-none';
-                li.innerHTML = `
-                    <span class="font-medium">${ing.name}</span>
-                    <span class="font-mono text-[#722F37] font-semibold tabular-nums">${scaledQty} ${ing.unit}</span>
-                `;
-                list.appendChild(li);
-            });
-        }
+            void main() {
+                float speed = 0.014 + aSeed.z * 0.026;
+                float y = mod(aSeed.y + uTime * speed + 1.15, 2.3) - 1.15;
+                float sway = sin(uTime * (0.35 + aSeed.z * 0.5) + aSeed.w * 6.2831) * 0.045;
+                float x = aSeed.x + sway;
 
-        function updateIngredientQuantities() {
-            const input = document.getElementById('portion-input');
-            currentPortions = parseInt(input.value) || 4;
-            const recipe = recipes.find(r => r.id === currentRecipeId);
-            if (recipe) renderIngredients(recipe);
-        }
+                vec2 pos = vec2(x, y);
+                vec2 m = uMouse * 2.0 - 1.0;
+                vec2 diff = pos - m;
+                float dist = length(diff);
+                pos += normalize(diff + 0.0001) * smoothstep(0.42, 0.0, dist) * 0.055;
 
-        function printShoppingList() {
-            const recipe = recipes.find(r => r.id === currentRecipeId);
-            if (!recipe) return;
-            const scale = currentPortions / 4;
-            let listHTML = `<h1 style="font-family: Playfair Display, serif; color: #722F37; font-size: 28px; margin-bottom: 20px;">Einkaufsliste für ${recipe.name}</h1>`;
-            listHTML += `<p style="margin-bottom: 20px; color: #666;">Für ${currentPortions} Portionen</p><ul style="font-size: 15px; line-height: 1.7;">`;
-            recipe.ingredients.forEach(ing => {
-                const scaledQty = (ing.qty * scale).toFixed(1);
-                listHTML += `<li style="margin-bottom: 8px;"><strong>${scaledQty} ${ing.unit}</strong> ${ing.name}</li>`;
-            });
-            listHTML += '</ul>';
-            const printWindow = window.open('', '_blank');
-            printWindow.document.write(`<html><head><title>Einkaufsliste - ${recipe.name}</title><style>body { font-family: system-ui, sans-serif; padding: 40px; max-width: 600px; margin: 0 auto; } h1 { color: #722F37; }</style></head><body>${listHTML}<p style="margin-top: 40px; font-size: 12px; color: #999;">Aus Ingrid´s Kochbuch • ${new Date().toLocaleDateString('de-DE')}</p></body></html>`);
-            printWindow.document.close();
-            setTimeout(() => printWindow.print(), 300);
-        }
+                gl_Position = vec4(pos, 0.0, 1.0);
+                float dpr = clamp(uRes.y / 900.0, 0.8, 1.6);
+                gl_PointSize = (2.2 + aSeed.z * 3.8) * dpr;
 
-        function showAddModal() {
-            document.getElementById('add-modal').classList.remove('hidden');
-            document.getElementById('add-modal').classList.add('flex');
-            document.body.style.overflow = 'hidden';
-        }
+                float fadeEdge = smoothstep(-1.1, -0.5, y) * smoothstep(1.1, 0.45, y);
+                float pulse = 0.55 + 0.45 * sin(uTime * 0.9 + aSeed.w * 12.0);
+                vAlpha = fadeEdge * pulse * (0.16 + aSeed.z * 0.22);
+                vHue = aSeed.w;
+            }`;
 
-        function hideAddModal() {
-            document.getElementById('add-modal').classList.remove('flex');
-            document.getElementById('add-modal').classList.add('hidden');
-            document.body.style.overflow = '';
-            resetAddModal();
-        }
+            const dustFS = `#version 300 es
+            precision mediump float;
+            in float vAlpha;
+            in float vHue;
+            out vec4 fragColor;
 
-        function addNewRecipe() {
-            const name = document.getElementById('new-name').value.trim();
-            if (!name) { alert('Bitte einen Rezeptnamen eingeben.'); return; }
+            void main() {
+                float d = length(gl_PointCoord - 0.5);
+                if (d > 0.5) discard;
+                float glow = pow(1.0 - d * 2.0, 2.2);
+                vec3 warm  = vec3(0.92, 0.78, 0.68);
+                vec3 wine  = vec3(0.84, 0.36, 0.50);
+                vec3 teal  = vec3(0.38, 0.74, 0.80);
+                vec3 col = vHue < 0.45 ? mix(warm, wine, vHue / 0.45) : mix(wine, teal, (vHue - 0.45) / 0.55);
+                fragColor = vec4(col, glow * vAlpha);
+            }`;
 
-            const newRecipeData = {
-                name: name,
-                duration: parseInt(document.getElementById('new-duration').value) || 60,
-                mealCat: document.getElementById('new-meal-cat').value,
-                descCat: document.getElementById('new-desc-cat').value,
-                healthy: document.getElementById('new-healthy').checked,
-                ingredients: [],
-                steps: document.getElementById('new-steps').value.trim()
+            progFluid = link(fluidVS, fluidFS);
+            progDust = link(dustVS, dustFS);
+            if (!progFluid || !progDust) return;
+
+            vaoFluid = gl.createVertexArray();
+            uFluid = {
+                res: gl.getUniformLocation(progFluid, 'uRes'),
+                time: gl.getUniformLocation(progFluid, 'uTime'),
+                mouse: gl.getUniformLocation(progFluid, 'uMouse'),
+                scroll: gl.getUniformLocation(progFluid, 'uScroll')
             };
 
-            const ingText = document.getElementById('new-ingredients').value.trim();
-            if (ingText) {
-                ingText.split('\n').forEach(line => {
-                    const parts = line.trim().split(/\s+/);
-                    if (parts.length >= 3) {
-                        const qty = parseFloat(parts[0]);
-                        const unit = parts[1];
-                        const ingName = parts.slice(2).join(' ');
-                        if (!isNaN(qty)) newRecipeData.ingredients.push({ name: ingName, qty, unit });
+            const seeds = new Float32Array(DUST_COUNT * 4);
+            for (let i = 0; i < DUST_COUNT; i++) {
+                seeds[i * 4 + 0] = Math.random() * 2.1 - 1.05;
+                seeds[i * 4 + 1] = Math.random() * 2.2 - 1.1;
+                seeds[i * 4 + 2] = Math.random();
+                seeds[i * 4 + 3] = Math.random();
+            }
+            vaoDust = gl.createVertexArray();
+            gl.bindVertexArray(vaoDust);
+            const buf = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+            gl.bufferData(gl.ARRAY_BUFFER, seeds, gl.STATIC_DRAW);
+            gl.enableVertexAttribArray(0);
+            gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 0, 0);
+            gl.bindVertexArray(null);
+
+            uDust = {
+                time: gl.getUniformLocation(progDust, 'uTime'),
+                mouse: gl.getUniformLocation(progDust, 'uMouse'),
+                res: gl.getUniformLocation(progDust, 'uRes')
+            };
+
+            resize();
+            window.addEventListener('resize', resize, { passive: true });
+            window.addEventListener('pointermove', e => {
+                targetX = e.clientX / Math.max(window.innerWidth, 1);
+                targetY = 1.0 - e.clientY / Math.max(window.innerHeight, 1);
+            }, { passive: true });
+            window.addEventListener('scroll', () => {
+                targetScroll = window.scrollY / Math.max(window.innerHeight, 1);
+            }, { passive: true });
+
+            renderFrame(performance.now());
+            if (!reducedMotion) {
+                const loop = now => {
+                    if (!document.hidden) renderFrame(now);
+                    rafId = requestAnimationFrame(loop);
+                };
+                rafId = requestAnimationFrame(loop);
+            }
+        }
+
+        function renderFrame(now) {
+            if (!gl) return;
+            const t = (now - startTime) * 0.001;
+            mouseX += (targetX - mouseX) * 0.06;
+            mouseY += (targetY - mouseY) * 0.06;
+            scrollY += (targetScroll - scrollY) * 0.08;
+
+            gl.disable(gl.BLEND);
+            gl.useProgram(progFluid);
+            gl.bindVertexArray(vaoFluid);
+            gl.uniform2f(uFluid.res, canvas.width, canvas.height);
+            gl.uniform1f(uFluid.time, t);
+            gl.uniform2f(uFluid.mouse, mouseX, mouseY);
+            gl.uniform1f(uFluid.scroll, scrollY);
+            gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+            gl.enable(gl.BLEND);
+            gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+            gl.useProgram(progDust);
+            gl.bindVertexArray(vaoDust);
+            gl.uniform1f(uDust.time, t);
+            gl.uniform2f(uDust.mouse, mouseX, mouseY);
+            gl.uniform2f(uDust.res, canvas.width, canvas.height);
+            gl.drawArrays(gl.POINTS, 0, DUST_COUNT);
+            gl.bindVertexArray(null);
+        }
+
+        return { init };
+    })();
+
+    /* =========================================================================
+       2. WEBGL2 ENGINE B — INTERACTIVE 3D HARDCOVER COOKBOOK IN HERO
+       ========================================================================= */
+    const HeroBook3D = (() => {
+        const canvas = document.getElementById('book-webgl');
+        let gl = null;
+        let prog = null;
+        let uLoc = {};
+        let meshes = [];
+        let coverTex = null, pagesTex = null, spineTex = null, ribbonTex = null;
+        let rotY = -0.34, rotX = 0.14;
+        let targetRotY = -0.34, targetRotX = 0.14;
+        let isDragging = false, dragMoved = false, lastX = 0, lastY = 0;
+        let lightX = 0.4, lightY = 0.5;
+        let startTime = performance.now();
+        let recipeCountLabel = 17;
+
+        /* Compact 4x4 Matrix Math */
+        function mat4Mul(a, b) {
+            const o = new Float32Array(16);
+            for (let c = 0; c < 4; c++) {
+                for (let r = 0; r < 4; r++) {
+                    o[c * 4 + r] =
+                        a[0 * 4 + r] * b[c * 4 + 0] +
+                        a[1 * 4 + r] * b[c * 4 + 1] +
+                        a[2 * 4 + r] * b[c * 4 + 2] +
+                        a[3 * 4 + r] * b[c * 4 + 3];
+                }
+            }
+            return o;
+        }
+        function mat4Perspective(fov, aspect, near, far) {
+            const f = 1.0 / Math.tan(fov / 2);
+            const nf = 1 / (near - far);
+            const o = new Float32Array(16);
+            o[0] = f / aspect; o[5] = f;
+            o[10] = (far + near) * nf; o[11] = -1;
+            o[14] = (2 * far * near) * nf;
+            return o;
+        }
+        function mat4Translate(x, y, z) {
+            const o = new Float32Array([1,0,0,0, 0,1,0,0, 0,0,1,0, x,y,z,1]);
+            return o;
+        }
+        function mat4RotX(a) {
+            const c = Math.cos(a), s = Math.sin(a);
+            return new Float32Array([1,0,0,0, 0,c,s,0, 0,-s,c,0, 0,0,0,1]);
+        }
+        function mat4RotY(a) {
+            const c = Math.cos(a), s = Math.sin(a);
+            return new Float32Array([c,0,-s,0, 0,1,0,0, s,0,c,0, 0,0,0,1]);
+        }
+        function mat4RotZ(a) {
+            const c = Math.cos(a), s = Math.sin(a);
+            return new Float32Array([c,s,0,0, -s,c,0,0, 0,0,1,0, 0,0,0,1]);
+        }
+
+        /* Build Box Mesh (pos3, norm3, uv2) */
+        function createBoxData(w, h, d, ox, oy, oz) {
+            const hw = w / 2, hh = h / 2, hd = d / 2;
+            const faces = [
+                // Front (+Z)
+                { n: [0,0,1],  v: [[-hw,-hh,hd,0,1],[hw,-hh,hd,1,1],[hw,hh,hd,1,0],[-hw,hh,hd,0,0]] },
+                // Back (-Z)
+                { n: [0,0,-1], v: [[hw,-hh,-hd,0,1],[-hw,-hh,-hd,1,1],[-hw,hh,-hd,1,0],[hw,hh,-hd,0,0]] },
+                // Right (+X)
+                { n: [1,0,0],  v: [[hw,-hh,hd,0,1],[hw,-hh,-hd,1,1],[hw,hh,-hd,1,0],[hw,hh,hd,0,0]] },
+                // Left (-X)
+                { n: [-1,0,0], v: [[-hw,-hh,-hd,0,1],[-hw,-hh,hd,1,1],[-hw,hh,hd,1,0],[-hw,hh,-hd,0,0]] },
+                // Top (+Y)
+                { n: [0,1,0],  v: [[-hw,hh,hd,0,1],[hw,hh,hd,1,1],[hw,hh,-hd,1,0],[-hw,hh,-hd,0,0]] },
+                // Bottom (-Y)
+                { n: [0,-1,0], v: [[-hw,-hh,-hd,0,1],[hw,-hh,-hd,1,1],[hw,-hh,hd,1,0],[-hw,-hh,hd,0,0]] }
+            ];
+            const verts = [];
+            const idx = [];
+            let base = 0;
+            faces.forEach(f => {
+                f.v.forEach(pt => {
+                    verts.push(pt[0] + ox, pt[1] + oy, pt[2] + oz, f.n[0], f.n[1], f.n[2], pt[3], pt[4]);
+                });
+                idx.push(base, base + 1, base + 2, base, base + 2, base + 3);
+                base += 4;
+            });
+            return { verts: new Float32Array(verts), idx: new Uint16Array(idx) };
+        }
+
+        /* Curved Spine Half-Cylinder */
+        function createSpineData(xCenter, h, radius, segs) {
+            const verts = [];
+            const idx = [];
+            const hh = h / 2;
+            for (let i = 0; i <= segs; i++) {
+                const u = i / segs;
+                const ang = -Math.PI / 2 + u * Math.PI; // -90deg (back) to +90deg (front)
+                const nx = -Math.cos(ang);
+                const nz = Math.sin(ang);
+                const x = xCenter + nx * radius;
+                const z = nz * radius;
+                verts.push(x, -hh, z, nx, 0, nz, u, 1);
+                verts.push(x,  hh, z, nx, 0, nz, u, 0);
+            }
+            for (let i = 0; i < segs; i++) {
+                const a = i * 2;
+                idx.push(a, a + 2, a + 3, a, a + 3, a + 1);
+            }
+            return { verts: new Float32Array(verts), idx: new Uint16Array(idx) };
+        }
+
+        function uploadMesh(data, texRef, shininess, fabricBump) {
+            const vao = gl.createVertexArray();
+            gl.bindVertexArray(vao);
+            const vbo = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
+            gl.bufferData(gl.ARRAY_BUFFER, data.verts, gl.STATIC_DRAW);
+            const ebo = gl.createBuffer();
+            gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ebo);
+            gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, data.idx, gl.STATIC_DRAW);
+            const stride = 8 * 4;
+            gl.enableVertexAttribArray(0);
+            gl.vertexAttribPointer(0, 3, gl.FLOAT, false, stride, 0);
+            gl.enableVertexAttribArray(1);
+            gl.vertexAttribPointer(1, 3, gl.FLOAT, false, stride, 12);
+            gl.enableVertexAttribArray(2);
+            gl.vertexAttribPointer(2, 2, gl.FLOAT, false, stride, 24);
+            gl.bindVertexArray(null);
+            return { vao, count: data.idx.length, texRef, shininess, fabricBump };
+        }
+
+        function makeTextureFromCanvas(c) {
+            const tex = gl.createTexture();
+            gl.bindTexture(gl.TEXTURE_2D, tex);
+            gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
+            gl.generateMipmap(gl.TEXTURE_2D);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+            return tex;
+        }
+
+        /* Procedural High-Res Book Cover Canvas Texture */
+        function buildCoverCanvas(count) {
+            const c = document.createElement('canvas');
+            c.width = 1024;
+            c.height = 1360;
+            const ctx = c.getContext('2d');
+
+            // Deep cool Bordeaux linen gradient
+            const grad = ctx.createLinearGradient(0, 0, 1024, 1360);
+            grad.addColorStop(0, '#5a162a');
+            grad.addColorStop(0.5, '#461021');
+            grad.addColorStop(1, '#2b0914');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, 1024, 1360);
+
+            // Subtle bookcloth weave
+            ctx.strokeStyle = 'rgba(255, 245, 238, 0.032)';
+            ctx.lineWidth = 1;
+            for (let y = 0; y < 1360; y += 5) {
+                ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(1024, y); ctx.stroke();
+            }
+            ctx.strokeStyle = 'rgba(0, 0, 0, 0.08)';
+            for (let x = 0; x < 1024; x += 6) {
+                ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 1360); ctx.stroke();
+            }
+
+            // Left hinge groove shadow
+            const hinge = ctx.createLinearGradient(58, 0, 108, 0);
+            hinge.addColorStop(0, 'rgba(0,0,0,0.42)');
+            hinge.addColorStop(0.45, 'rgba(255,255,255,0.06)');
+            hinge.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = hinge;
+            ctx.fillRect(58, 0, 50, 1360);
+
+            // Subtle petrol/champagne foil double border
+            ctx.strokeStyle = 'rgba(222, 203, 178, 0.52)';
+            ctx.lineWidth = 3;
+            ctx.strokeRect(124, 92, 816, 1176);
+
+            ctx.strokeStyle = 'rgba(130, 186, 198, 0.34)';
+            ctx.lineWidth = 1.5;
+            ctx.strokeRect(142, 110, 780, 1140);
+
+            // Corner diamonds
+            const corners = [[142,110],[922,110],[142,1250],[922,1250]];
+            ctx.fillStyle = 'rgba(228, 210, 186, 0.72)';
+            corners.forEach(([cx, cy]) => {
+                ctx.beginPath();
+                ctx.moveTo(cx, cy - 10);
+                ctx.lineTo(cx + 10, cy);
+                ctx.lineTo(cx, cy + 10);
+                ctx.lineTo(cx - 10, cy);
+                ctx.closePath();
+                ctx.fill();
+            });
+
+            // Top motto
+            ctx.textAlign = 'center';
+            ctx.fillStyle = 'rgba(182, 212, 219, 0.78)';
+            ctx.font = '600 26px Inter, sans-serif';
+            ctx.fillText('P R I V A T A U S G A B E', 532, 250);
+
+            // Main Title
+            ctx.fillStyle = '#f1e4d4';
+            ctx.font = '700 116px "Cormorant Garamond", Georgia, serif';
+            ctx.fillText('Ingrids', 532, 470);
+            ctx.font = '600 124px "Cormorant Garamond", Georgia, serif';
+            ctx.fillText('Kochbuch', 532, 595);
+
+            // Center ornament
+            ctx.strokeStyle = 'rgba(224, 202, 175, 0.6)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(290, 685); ctx.lineTo(488, 685);
+            ctx.moveTo(576, 685); ctx.lineTo(774, 685);
+            ctx.stroke();
+            ctx.fillStyle = '#d9bfa1';
+            ctx.beginPath();
+            ctx.moveTo(532, 668); ctx.lineTo(549, 685); ctx.lineTo(532, 702); ctx.lineTo(515, 685);
+            ctx.closePath(); ctx.fill();
+
+            // Italic subtitle
+            ctx.fillStyle = 'rgba(236, 224, 210, 0.88)';
+            ctx.font = 'italic 500 54px "Cormorant Garamond", Georgia, serif';
+            ctx.fillText('Stur & lecker', 532, 795);
+
+            // Bottom subtle plate
+            ctx.strokeStyle = 'rgba(222, 203, 178, 0.34)';
+            ctx.lineWidth = 1.5;
+            ctx.strokeRect(362, 1045, 340, 74);
+            ctx.fillStyle = 'rgba(226, 210, 190, 0.86)';
+            ctx.font = '500 28px "JetBrains Mono", monospace';
+            ctx.fillText(`${count} REZEPTE`, 532, 1092);
+
+            return c;
+        }
+
+        function buildSpineCanvas() {
+            const c = document.createElement('canvas');
+            c.width = 256; c.height = 1024;
+            const ctx = c.getContext('2d');
+            ctx.fillStyle = '#330b18';
+            ctx.fillRect(0, 0, 256, 1024);
+            // Raised binding ribs
+            [180, 340, 680, 840].forEach(y => {
+                const g = ctx.createLinearGradient(0, y - 16, 0, y + 16);
+                g.addColorStop(0, 'rgba(0,0,0,0.5)');
+                g.addColorStop(0.5, 'rgba(232,212,190,0.28)');
+                g.addColorStop(1, 'rgba(0,0,0,0.5)');
+                ctx.fillStyle = g;
+                ctx.fillRect(0, y - 16, 256, 32);
+            });
+            return c;
+        }
+
+        function buildPagesCanvas() {
+            const c = document.createElement('canvas');
+            c.width = 256; c.height = 512;
+            const ctx = c.getContext('2d');
+            ctx.fillStyle = '#d9cfc0';
+            ctx.fillRect(0, 0, 256, 512);
+            for (let x = 0; x < 256; x += 4) {
+                ctx.fillStyle = x % 8 === 0 ? 'rgba(65, 45, 35, 0.16)' : 'rgba(255, 252, 245, 0.25)';
+                ctx.fillRect(x, 0, 2, 512);
+            }
+            for (let y = 0; y < 512; y += 5) {
+                ctx.fillStyle = 'rgba(65, 45, 35, 0.08)';
+                ctx.fillRect(0, y, 256, 1);
+            }
+            return c;
+        }
+
+        function buildRibbonCanvas() {
+            const c = document.createElement('canvas');
+            c.width = 64; c.height = 128;
+            const ctx = c.getContext('2d');
+            const g = ctx.createLinearGradient(0, 0, 64, 0);
+            g.addColorStop(0, '#0d3b49');
+            g.addColorStop(0.5, '#1e667a');
+            g.addColorStop(1, '#0a2b36');
+            ctx.fillStyle = g;
+            ctx.fillRect(0, 0, 64, 128);
+            return c;
+        }
+
+        function resize() {
+            if (!gl) return;
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const rect = canvas.getBoundingClientRect();
+            const w = Math.max(1, Math.floor(rect.width * dpr));
+            const h = Math.max(1, Math.floor(rect.height * dpr));
+            if (canvas.width !== w || canvas.height !== h) {
+                canvas.width = w;
+                canvas.height = h;
+                gl.viewport(0, 0, w, h);
+            }
+        }
+
+        function updateCoverCount(n) {
+            recipeCountLabel = n;
+            if (gl && coverTex) {
+                const c = buildCoverCanvas(n);
+                gl.bindTexture(gl.TEXTURE_2D, coverTex);
+                gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
+                gl.generateMipmap(gl.TEXTURE_2D);
+            }
+        }
+
+        function init() {
+            try {
+                gl = canvas.getContext('webgl2', { alpha: true, antialias: true, depth: true, powerPreference: 'high-performance' });
+            } catch (e) { gl = null; }
+            if (!gl) return;
+
+            const vsSrc = `#version 300 es
+            layout(location = 0) in vec3 aPos;
+            layout(location = 1) in vec3 aNorm;
+            layout(location = 2) in vec2 aUv;
+            uniform mat4 uModel;
+            uniform mat4 uProj;
+            out vec3 vWorldPos;
+            out vec3 vNormal;
+            out vec2 vUv;
+            void main() {
+                vec4 wp = uModel * vec4(aPos, 1.0);
+                vWorldPos = wp.xyz;
+                vNormal = normalize(mat3(uModel) * aNorm);
+                vUv = aUv;
+                gl_Position = uProj * wp;
+            }`;
+
+            const fsSrc = `#version 300 es
+            precision highp float;
+            in vec3 vWorldPos;
+            in vec3 vNormal;
+            in vec2 vUv;
+            uniform sampler2D uTex;
+            uniform vec3 uLightPos;
+            uniform float uShininess;
+            uniform float uFabricBump;
+            out vec4 fragColor;
+
+            void main() {
+                vec4 base = texture(uTex, vUv);
+                vec3 N = normalize(vNormal);
+
+                // Subtle linen weave bump perturbation
+                if (uFabricBump > 0.5) {
+                    float wx = sin(vUv.x * 260.0) * 0.035;
+                    float wy = sin(vUv.y * 340.0) * 0.035;
+                    N = normalize(N + vec3(wx, wy, 0.0));
+                }
+
+                vec3 V = normalize(-vWorldPos);
+                vec3 L1 = normalize(uLightPos - vWorldPos);
+                vec3 L2 = normalize(vec3(-2.6, 1.4, 2.2) - vWorldPos);
+                vec3 L3 = normalize(vec3(0.2, -2.5, 1.5) - vWorldPos);
+
+                float diff1 = max(dot(N, L1), 0.0);
+                float diff2 = max(dot(N, L2), 0.0);
+                float diff3 = max(dot(N, L3), 0.0);
+
+                vec3 H1 = normalize(L1 + V);
+                float spec1 = pow(max(dot(N, H1), 0.0), uShininess);
+
+                float fresnel = pow(1.0 - max(dot(N, V), 0.0), 3.2);
+
+                vec3 ambient = base.rgb * 0.34;
+                vec3 keyLight = base.rgb * diff1 * 0.88 * vec3(1.04, 0.98, 0.93);
+                vec3 rimLight = base.rgb * diff2 * 0.42 * vec3(0.45, 0.85, 0.96);
+                vec3 bounce   = base.rgb * diff3 * 0.22 * vec3(0.95, 0.32, 0.48);
+
+                vec3 specCol = vec3(1.0, 0.94, 0.86) * spec1 * 0.36
+                             + vec3(0.26, 0.72, 0.82) * fresnel * 0.24;
+
+                vec3 color = ambient + keyLight + rimLight + bounce + specCol;
+                fragColor = vec4(color, base.a);
+            }`;
+
+            const vs = gl.createShader(gl.VERTEX_SHADER);
+            gl.shaderSource(vs, vsSrc); gl.compileShader(vs);
+            const fs = gl.createShader(gl.FRAGMENT_SHADER);
+            gl.shaderSource(fs, fsSrc); gl.compileShader(fs);
+            prog = gl.createProgram();
+            gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
+
+            uLoc = {
+                model: gl.getUniformLocation(prog, 'uModel'),
+                proj: gl.getUniformLocation(prog, 'uProj'),
+                tex: gl.getUniformLocation(prog, 'uTex'),
+                lightPos: gl.getUniformLocation(prog, 'uLightPos'),
+                shininess: gl.getUniformLocation(prog, 'uShininess'),
+                fabricBump: gl.getUniformLocation(prog, 'uFabricBump')
+            };
+
+            coverTex  = makeTextureFromCanvas(buildCoverCanvas(recipeCountLabel));
+            spineTex  = makeTextureFromCanvas(buildSpineCanvas());
+            pagesTex  = makeTextureFromCanvas(buildPagesCanvas());
+            ribbonTex = makeTextureFromCanvas(buildRibbonCanvas());
+
+            // Assemble 3D hardcover book geometry
+            meshes = [
+                uploadMesh(createBoxData(1.56, 2.08, 0.055,  0.02, 0.0,  0.165), () => coverTex,  38.0, 1.0), // Front cover
+                uploadMesh(createBoxData(1.56, 2.08, 0.055,  0.02, 0.0, -0.165), () => spineTex,  28.0, 1.0), // Back cover
+                uploadMesh(createSpineData(-0.75, 2.08, 0.193, 12),              () => spineTex,  32.0, 1.0), // Curved spine
+                uploadMesh(createBoxData(1.48, 1.97, 0.275,  0.00, 0.0,  0.000), () => pagesTex,  14.0, 0.0), // Stacked pages
+                uploadMesh(createBoxData(0.14, 0.36, 0.016,  0.34,-1.10, 0.015), () => ribbonTex, 48.0, 0.0)  // Silk bookmark
+            ];
+
+            resize();
+            window.addEventListener('resize', resize, { passive: true });
+
+            // Pointer interactions (drag to spin, click to open random recipe!)
+            canvas.addEventListener('pointerdown', e => {
+                isDragging = true;
+                dragMoved = false;
+                lastX = e.clientX;
+                lastY = e.clientY;
+                canvas.setPointerCapture(e.pointerId);
+            });
+            canvas.addEventListener('pointermove', e => {
+                const r = canvas.getBoundingClientRect();
+                lightX = ((e.clientX - r.left) / Math.max(r.width, 1) - 0.5) * 4.0;
+                lightY = (0.5 - (e.clientY - r.top) / Math.max(r.height, 1)) * 3.5;
+
+                if (isDragging) {
+                    const dx = e.clientX - lastX;
+                    const dy = e.clientY - lastY;
+                    if (Math.abs(dx) + Math.abs(dy) > 4) dragMoved = true;
+                    targetRotY += dx * 0.011;
+                    targetRotX = Math.max(-0.55, Math.min(0.55, targetRotX + dy * 0.009));
+                    lastX = e.clientX;
+                    lastY = e.clientY;
+                } else {
+                    const nx = (e.clientX - r.left) / Math.max(r.width, 1) - 0.5;
+                    const ny = (e.clientY - r.top) / Math.max(r.height, 1) - 0.5;
+                    targetRotY = -0.32 + nx * 0.52;
+                    targetRotX =  0.14 + ny * 0.34;
+                }
+            });
+            canvas.addEventListener('pointerup', () => {
+                if (isDragging && !dragMoved) {
+                    openRandomRecipe();
+                }
+                isDragging = false;
+            });
+            canvas.addEventListener('pointerleave', () => {
+                if (!isDragging) {
+                    targetRotY = -0.32;
+                    targetRotX = 0.14;
+                }
+            });
+
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const render = now => {
+                if (!document.hidden && gl) {
+                    const t = (now - startTime) * 0.001;
+                    rotY += (targetRotY - rotY) * 0.08;
+                    rotX += (targetRotX - rotX) * 0.08;
+                    const floatY = reducedMotion ? 0 : Math.sin(t * 1.15) * 0.055;
+                    const breathZ = reducedMotion ? 0 : Math.sin(t * 0.7) * 0.025;
+
+                    gl.clearColor(0, 0, 0, 0);
+                    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+                    gl.enable(gl.DEPTH_TEST);
+
+                    const aspect = canvas.width / Math.max(canvas.height, 1);
+                    const proj = mat4Perspective(0.68, aspect, 0.1, 30.0);
+
+                    let model = mat4Translate(0.0, floatY, -4.45);
+                    model = mat4Mul(model, mat4RotX(rotX));
+                    model = mat4Mul(model, mat4RotY(rotY));
+                    model = mat4Mul(model, mat4RotZ(-0.04 + breathZ));
+
+                    gl.useProgram(prog);
+                    gl.uniformMatrix4fv(uLoc.proj, false, proj);
+                    gl.uniformMatrix4fv(uLoc.model, false, model);
+                    gl.uniform3f(uLoc.lightPos, 1.8 + lightX * 0.7, 2.0 + lightY * 0.7, 3.8);
+                    gl.uniform1i(uLoc.tex, 0);
+
+                    meshes.forEach(m => {
+                        gl.activeTexture(gl.TEXTURE0);
+                        gl.bindTexture(gl.TEXTURE_2D, m.texRef());
+                        gl.uniform1f(uLoc.shininess, m.shininess);
+                        gl.uniform1f(uLoc.fabricBump, m.fabricBump);
+                        gl.bindVertexArray(m.vao);
+                        gl.drawElements(gl.TRIANGLES, m.count, gl.UNSIGNED_SHORT, 0);
+                    });
+                    gl.bindVertexArray(null);
+                }
+                requestAnimationFrame(render);
+            };
+            requestAnimationFrame(render);
+        }
+
+        return { init, updateCoverCount };
+    })();
+
+    /* =========================================================================
+       3. WEBGL2 ENGINE C — REAL CURVED-MESH 3D PAGE-CURL TRANSITION OVERLAY
+       ========================================================================= */
+    const PageCurl3D = (() => {
+        const canvas = document.getElementById('curl-webgl');
+        let gl = null, prog = null, vao = null, indexCount = 0;
+        let uLoc = {};
+        let animId = null;
+
+        function resize() {
+            if (!gl) return;
+            const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+            canvas.width = Math.floor(window.innerWidth * dpr);
+            canvas.height = Math.floor(window.innerHeight * dpr);
+            gl.viewport(0, 0, canvas.width, canvas.height);
+        }
+
+        function init() {
+            try {
+                gl = canvas.getContext('webgl2', { alpha: true, antialias: true, depth: true, powerPreference: 'high-performance' });
+            } catch (e) { gl = null; }
+            if (!gl) return;
+
+            const vsSrc = `#version 300 es
+            layout(location = 0) in vec2 aUv;
+            uniform float uProgress;
+            uniform float uDir;     // +1 forward (right->left), -1 backward (left->right)
+            uniform vec4 uRect;     // ndc x0, y0, width, height
+
+            out vec2 vUv;
+            out float vCurlShade;
+            out float vLift;
+            out float vEdgeShadow;
+
+            void main() {
+                vUv = aUv;
+                float p = clamp(uProgress, 0.0, 1.0);
+                // Smooth cylindrical page curl across u in [0, 1]
+                float u = uDir > 0.0 ? aUv.x : (1.0 - aUv.x);
+                float v = aUv.y;
+
+                // Slight diagonal tilt of curl crease for natural hand-turned feel
+                float tilt = (v - 0.5) * 0.14;
+                float radius = 0.13;
+                float curlAxis = mix(1.22, -0.45, p) + tilt;
+
+                float d = u - curlAxis;
+                float outU = u;
+                float outZ = 0.0;
+                float shade = 1.0;
+
+                if (d > 0.0) {
+                    float theta = d / radius;
+                    if (theta < 3.14159265) {
+                        outU = curlAxis + sin(theta) * radius;
+                        outZ = (1.0 - cos(theta)) * radius;
+                        // Realistic cylindrical light along curved crest
+                        shade = 0.58 + 0.48 * sin(theta * 0.85 + 0.35);
+                    } else {
+                        float extra = d - 3.14159265 * radius;
+                        outU = curlAxis - extra;
+                        outZ = 2.0 * radius;
+                        shade = 0.72;
                     }
+                }
+
+                float finalU = uDir > 0.0 ? outU : (1.0 - outU);
+                float nx = uRect.x + finalU * uRect.z;
+                float ny = uRect.y + v * uRect.w;
+
+                // Subtle 3D perspective lift as the page arcs toward the viewer
+                float persp = 1.0 + outZ * 0.72;
+                float px = nx * persp;
+                float py = ny * (1.0 + outZ * 0.32);
+
+                vCurlShade = shade;
+                vLift = clamp(outZ / (2.0 * radius), 0.0, 1.0);
+                vEdgeShadow = exp(-abs(d) * 14.0) * smoothstep(0.0, 0.15, p) * smoothstep(1.0, 0.82, p);
+
+                gl_Position = vec4(px, py, -outZ * 0.5, 1.0);
+            }`;
+
+            const fsSrc = `#version 300 es
+            precision highp float;
+            in vec2 vUv;
+            in float vCurlShade;
+            in float vLift;
+            in float vEdgeShadow;
+            uniform float uProgress;
+            uniform float uPaperMode;
+            out vec4 fragColor;
+
+            void main() {
+                // Dark slate book page vs warm ivory rag paper
+                vec3 darkFront  = vec3(0.095, 0.122, 0.155);
+                vec3 darkBack   = vec3(0.062, 0.078, 0.102);
+                vec3 paperFront = vec3(0.965, 0.941, 0.898);
+                vec3 paperBack  = vec3(0.865, 0.828, 0.770);
+
+                vec3 frontCol = mix(darkFront, paperFront, uPaperMode);
+                vec3 backCol  = mix(darkBack,  paperBack,  uPaperMode);
+
+                // Bordeaux header band & subtle editorial text lines on the turning sheet
+                float headerMask = smoothstep(0.84, 0.855, vUv.y);
+                vec3 bordeauxBar = vec3(0.36, 0.09, 0.17);
+                frontCol = mix(frontCol, bordeauxBar, headerMask * 0.92);
+
+                float lineMask = step(0.12, vUv.x) * step(vUv.x, 0.86) * step(0.12, vUv.y) * step(vUv.y, 0.76);
+                float rows = smoothstep(0.45, 0.52, sin(vUv.y * 120.0));
+                vec3 inkHint = mix(vec3(0.24, 0.29, 0.35), vec3(0.75, 0.70, 0.64), uPaperMode);
+                frontCol = mix(frontCol, inkHint, lineMask * rows * 0.22);
+
+                // Subtle center book-gutter shadow
+                float gutter = exp(-abs(vUv.x - 0.5) * 24.0) * 0.22;
+                frontCol *= (1.0 - gutter);
+
+                vec3 col = gl_FrontFacing ? frontCol : backCol;
+                col *= vCurlShade;
+
+                // Specular highlight right across the crest of the page curl
+                col += vec3(0.95, 0.88, 0.82) * vEdgeShadow * (uPaperMode > 0.5 ? 0.18 : 0.24);
+
+                // Clean fade-in / fade-out envelope so handoff to crisp DOM is seamless
+                float env = smoothstep(0.0, 0.10, uProgress) * smoothstep(1.0, 0.78, uProgress);
+                float alpha = env * (0.94 - vLift * 0.08);
+
+                fragColor = vec4(col, alpha);
+            }`;
+
+            const vs = gl.createShader(gl.VERTEX_SHADER);
+            gl.shaderSource(vs, vsSrc); gl.compileShader(vs);
+            const fs = gl.createShader(gl.FRAGMENT_SHADER);
+            gl.shaderSource(fs, fsSrc); gl.compileShader(fs);
+            prog = gl.createProgram();
+            gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
+
+            uLoc = {
+                progress: gl.getUniformLocation(prog, 'uProgress'),
+                dir: gl.getUniformLocation(prog, 'uDir'),
+                rect: gl.getUniformLocation(prog, 'uRect'),
+                paperMode: gl.getUniformLocation(prog, 'uPaperMode')
+            };
+
+            const cols = 42, rows = 28;
+            const verts = [];
+            const idx = [];
+            for (let r = 0; r <= rows; r++) {
+                for (let c = 0; c <= cols; c++) {
+                    verts.push(c / cols, r / rows);
+                }
+            }
+            for (let r = 0; r < rows; r++) {
+                for (let c = 0; c < cols; c++) {
+                    const i = r * (cols + 1) + c;
+                    idx.push(i, i + 1, i + cols + 1, i + 1, i + cols + 2, i + cols + 1);
+                }
+            }
+            indexCount = idx.length;
+
+            vao = gl.createVertexArray();
+            gl.bindVertexArray(vao);
+            const vbo = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
+            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(verts), gl.STATIC_DRAW);
+            const ebo = gl.createBuffer();
+            gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ebo);
+            gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(idx), gl.STATIC_DRAW);
+            gl.enableVertexAttribArray(0);
+            gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+            gl.bindVertexArray(null);
+
+            resize();
+            window.addEventListener('resize', resize, { passive: true });
+        }
+
+        function trigger(direction = 1, paperMode = false) {
+            if (!gl || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            if (animId) cancelAnimationFrame(animId);
+
+            resize();
+            const spread = document.getElementById('book-spread');
+            const rect = spread && spread.offsetWidth > 0
+                ? spread.getBoundingClientRect()
+                : { left: window.innerWidth * 0.1, top: window.innerHeight * 0.08, width: window.innerWidth * 0.8, height: window.innerHeight * 0.84 };
+
+            const x0 = (rect.left / window.innerWidth) * 2.0 - 1.0;
+            const y0 = 1.0 - ((rect.top + rect.height) / window.innerHeight) * 2.0;
+            const w  = (rect.width / window.innerWidth) * 2.0;
+            const h  = (rect.height / window.innerHeight) * 2.0;
+
+            canvas.classList.add('active');
+            const dur = 520;
+            const t0 = performance.now();
+
+            const step = now => {
+                const raw = Math.min((now - t0) / dur, 1.0);
+                // Cubic ease in-out
+                const eased = raw < 0.5 ? 4 * raw * raw * raw : 1 - Math.pow(-2 * raw + 2, 3) / 2;
+
+                gl.clearColor(0, 0, 0, 0);
+                gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+                gl.enable(gl.BLEND);
+                gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+                gl.enable(gl.DEPTH_TEST);
+
+                gl.useProgram(prog);
+                gl.bindVertexArray(vao);
+                gl.uniform1f(uLoc.progress, eased);
+                gl.uniform1f(uLoc.dir, direction >= 0 ? 1.0 : -1.0);
+                gl.uniform4f(uLoc.rect, x0, y0, w, h);
+                gl.uniform1f(uLoc.paperMode, paperMode ? 1.0 : 0.0);
+                gl.drawElements(gl.TRIANGLES, indexCount, gl.UNSIGNED_SHORT, 0);
+                gl.bindVertexArray(null);
+
+                if (raw < 1.0) {
+                    animId = requestAnimationFrame(step);
+                } else {
+                    canvas.classList.remove('active');
+                    gl.clear(gl.COLOR_BUFFER_BIT);
+                    animId = null;
+                }
+            };
+            animId = requestAnimationFrame(step);
+        }
+
+        return { init, trigger };
+    })();
+
+    /* =========================================================================
+       4. COOKBOOK APPLICATION LOGIC (100% recipes.json COMPATIBLE + UPGRADES)
+       ========================================================================= */
+    let recipes = [];
+    let visibleRecipes = [];
+    let currentRecipeId = null;
+    let editingId = null;
+    let currentScale = 1.0;
+    let quickMealFilter = 'ALL';
+    let quickHealthyOnly = false;
+    let activeFilters = { meal: [], desc: [] };
+    let paperMode = false;
+    let wakeLockSentinel = null;
+
+    // Session cooking checkmarks per recipe ID
+    const checkedIngredients = new Map();
+    const checkedSteps = new Map();
+
+    function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function escapeHtml(str) {
+        return String(str ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    function formatQuantity(qty, unit, scale) {
+        const cleanUnit = (unit || '').trim();
+        if (qty === null || qty === undefined || qty === '' || Number.isNaN(Number(qty))) {
+            return cleanUnit || 'nach Geschmack';
+        }
+        const val = Number(qty) * scale;
+        const rounded = Math.round(val * 100) / 100;
+        let numStr;
+        if (Math.abs(rounded - 0.25) < 0.01) numStr = '¼';
+        else if (Math.abs(rounded - 0.5) < 0.01) numStr = '½';
+        else if (Math.abs(rounded - 0.75) < 0.01) numStr = '¾';
+        else if (Math.abs(rounded - Math.round(rounded)) < 0.01) numStr = String(Math.round(rounded));
+        else numStr = String(Number(rounded.toFixed(1))).replace('.', ',');
+        return cleanUnit ? `${numStr} ${cleanUnit}` : numStr;
+    }
+
+    function parseStepsAndNote(rawSteps) {
+        const text = String(rawSteps || '').trim();
+        if (!text) return { steps: [], note: '' };
+
+        const blocks = text.split(/\n\s*\n/);
+        let note = '';
+        let stepLines = [];
+
+        if (blocks.length > 1) {
+            const lastBlock = blocks[blocks.length - 1].trim();
+            // Treat final paragraph after blank line as kitchen note if it doesn't start with a step number
+            if (!/^\d+\.\s/.test(lastBlock)) {
+                note = lastBlock;
+                stepLines = blocks.slice(0, -1).join('\n').split('\n');
+            } else {
+                stepLines = text.split('\n');
+            }
+        } else {
+            stepLines = text.split('\n');
+        }
+
+        const steps = stepLines
+            .map(line => line.trim().replace(/^\d+\.\s*/, ''))
+            .filter(Boolean);
+
+        return { steps, note };
+    }
+
+    async function loadRecipes() {
+        try {
+            const response = await fetch('./recipes.json');
+            if (!response.ok) throw new Error('HTTP ' + response.status);
+            recipes = await response.json();
+        } catch (err) {
+            console.error('Fehler beim Laden von recipes.json:', err);
+            recipes = [];
+            showToast('recipes.json konnte nicht geladen werden (lokalen Webserver nutzen)');
+        }
+        updateHeroStats();
+        renderQuickPills();
+        filterRecipes();
+        HeroBook3D.updateCoverCount(recipes.length);
+    }
+
+    function updateHeroStats() {
+        document.getElementById('stat-total').textContent = recipes.length;
+        document.getElementById('stat-healthy').textContent = recipes.filter(r => r.healthy).length;
+        document.getElementById('stat-fast').textContent = recipes.filter(r => Number(r.duration) <= 35).length;
+    }
+
+    function getUniqueCategories(type) {
+        const set = new Set();
+        recipes.forEach(r => {
+            const v = type === 'meal' ? r.mealCat : r.descCat;
+            if (v) set.add(v);
+        });
+        return Array.from(set).sort((a, b) => a.localeCompare(b, 'de'));
+    }
+
+    function renderQuickPills() {
+        const container = document.getElementById('quick-pills');
+        const meals = getUniqueCategories('meal');
+        const parts = [
+            `<button class="pill ${quickMealFilter === 'ALL' && !quickHealthyOnly ? 'active' : ''}" onclick="setQuickMeal('ALL')">Alle</button>`
+        ];
+        meals.forEach(m => {
+            parts.push(`<button class="pill ${quickMealFilter === m ? 'active' : ''}" onclick="setQuickMeal('${escapeHtml(m)}')">${escapeHtml(m)}</button>`);
+        });
+        parts.push(`<button class="pill healthy-pill ${quickHealthyOnly ? 'active' : ''}" onclick="toggleQuickHealthy()">🌿 Gesund</button>`);
+        container.innerHTML = parts.join('');
+    }
+
+    function setQuickMeal(meal) {
+        quickMealFilter = meal;
+        if (meal === 'ALL') quickHealthyOnly = false;
+        renderQuickPills();
+        filterRecipes();
+    }
+
+    function toggleQuickHealthy() {
+        quickHealthyOnly = !quickHealthyOnly;
+        renderQuickPills();
+        filterRecipes();
+    }
+
+    function updateFilterBadge() {
+        const count = activeFilters.meal.length + activeFilters.desc.length;
+        const badge = document.getElementById('filter-badge');
+        badge.textContent = count;
+        badge.classList.toggle('show', count > 0);
+    }
+
+    function filterRecipes() {
+        const term = document.getElementById('search-input').value.toLowerCase().trim();
+        let list = recipes.slice();
+
+        if (term) {
+            list = list.filter(r =>
+                (r.name || '').toLowerCase().includes(term) ||
+                (r.descCat || '').toLowerCase().includes(term) ||
+                (r.mealCat || '').toLowerCase().includes(term) ||
+                (r.ingredients || []).some(i => (i.name || '').toLowerCase().includes(term))
+            );
+        }
+        if (quickMealFilter !== 'ALL') {
+            list = list.filter(r => r.mealCat === quickMealFilter);
+        }
+        if (quickHealthyOnly) {
+            list = list.filter(r => Boolean(r.healthy));
+        }
+        if (activeFilters.meal.length > 0) {
+            list = list.filter(r => activeFilters.meal.includes(r.mealCat));
+        }
+        if (activeFilters.desc.length > 0) {
+            list = list.filter(r => activeFilters.desc.includes(r.descCat));
+        }
+
+        visibleRecipes = list;
+        updateFilterBadge();
+        renderGrid(list);
+    }
+
+    function renderGrid(list) {
+        const grid = document.getElementById('recipe-grid');
+        document.getElementById('recipe-count').textContent = list.length;
+
+        if (!list.length) {
+            grid.innerHTML = `
+                <div class="empty-state">
+                    <h3>Nichts im Topf gefunden</h3>
+                    <p>Für deine aktuelle Suche oder Filterkombination gibt es kein Rezept.</p>
+                </div>`;
+            return;
+        }
+
+        grid.innerHTML = '';
+        list.forEach(recipe => {
+            const card = document.createElement('article');
+            card.className = `recipe-card${recipe.healthy ? ' is-healthy' : ''}`;
+            const ingCount = (recipe.ingredients || []).length;
+            card.innerHTML = `
+                <div class="card-top">
+                    <h3 class="card-title">${escapeHtml(recipe.name)}</h3>
+                    <div class="duration-plate">
+                        <div class="num">${escapeHtml(recipe.duration)}</div>
+                        <div class="lbl">MIN</div>
+                    </div>
+                </div>
+                <div class="card-meta">
+                    <div class="tag-group">
+                        <span class="tag tag-meal">${escapeHtml(recipe.mealCat)}</span>
+                        <span class="tag tag-desc">${escapeHtml(recipe.descCat)}</span>
+                        ${recipe.healthy ? '<span class="tag tag-healthy">🌿 Gesund</span>' : ''}
+                    </div>
+                    <span class="card-ing-count">${ingCount} Zutaten</span>
+                </div>
+            `;
+            card.addEventListener('pointermove', e => {
+                const r = card.getBoundingClientRect();
+                card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+                card.style.setProperty('--my', `${e.clientY - r.top}px`);
+            });
+            card.addEventListener('click', () => openRecipeModal(recipe.id, 1));
+            grid.appendChild(card);
+        });
+    }
+
+    function openRandomRecipe() {
+        const pool = visibleRecipes.length ? visibleRecipes : recipes;
+        if (!pool.length) return;
+        let pick = pool[Math.floor(Math.random() * pool.length)];
+        if (pool.length > 1 && pick.id === currentRecipeId) {
+            pick = pool[(pool.indexOf(pick) + 1) % pool.length];
+        }
+        openRecipeModal(pick.id, 1);
+    }
+
+    function openRecipeModal(id, curlDirection = 1) {
+        const recipe = recipes.find(r => r.id === id);
+        if (!recipe) return;
+
+        currentRecipeId = id;
+        currentScale = 1.0;
+
+        document.getElementById('modal-recipe-name').textContent = recipe.name;
+        document.getElementById('modal-duration').innerHTML = `<i class="fa-regular fa-clock"></i> ${escapeHtml(recipe.duration)} Min.`;
+        document.getElementById('modal-meal-cat').textContent = recipe.mealCat;
+        document.getElementById('modal-desc-cat').textContent = recipe.descCat ? `· ${recipe.descCat}` : '';
+        document.getElementById('modal-healthy').style.display = recipe.healthy ? 'inline-flex' : 'none';
+
+        updateScaleReadout();
+        renderIngredients(recipe);
+        renderSteps(recipe);
+        updatePageCounter();
+
+        const modal = document.getElementById('recipe-modal');
+        const wasOpen = modal.classList.contains('open');
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+
+        // Trigger authentic 3D WebGL Page-Curl!
+        requestAnimationFrame(() => PageCurl3D.trigger(curlDirection, paperMode));
+        if (!wasOpen) {
+            const body = document.querySelector('.spread-body');
+            if (body) body.scrollTop = 0;
+        }
+    }
+
+    function stepRecipe(delta) {
+        const pool = visibleRecipes.length ? visibleRecipes : recipes;
+        if (!pool.length) return;
+        const idx = pool.findIndex(r => r.id === currentRecipeId);
+        const nextIdx = (idx === -1 ? 0 : (idx + delta + pool.length) % pool.length);
+        openRecipeModal(pool[nextIdx].id, delta);
+        const body = document.querySelector('.spread-body');
+        if (body) body.scrollTop = 0;
+    }
+
+    function updatePageCounter() {
+        const pool = visibleRecipes.length ? visibleRecipes : recipes;
+        const idx = pool.findIndex(r => r.id === currentRecipeId);
+        const el = document.getElementById('spread-page-counter');
+        el.textContent = idx >= 0 ? `Seite ${idx + 1} / ${pool.length}` : '';
+    }
+
+    function updateScaleReadout() {
+        const label = Math.abs(currentScale - 1) < 0.01
+            ? '1× Orig.'
+            : `${String(currentScale).replace('.', ',')}×`;
+        document.getElementById('scale-readout').textContent = label;
+    }
+
+    function adjustScale(delta) {
+        currentScale = Math.max(0.5, Math.min(6, Math.round((currentScale + delta) * 2) / 2));
+        updateScaleReadout();
+        const recipe = recipes.find(r => r.id === currentRecipeId);
+        if (recipe) renderIngredients(recipe);
+    }
+
+    function renderIngredients(recipe) {
+        const list = document.getElementById('ingredients-list');
+        list.innerHTML = '';
+        if (!checkedIngredients.has(recipe.id)) checkedIngredients.set(recipe.id, new Set());
+        const checkedSet = checkedIngredients.get(recipe.id);
+
+        (recipe.ingredients || []).forEach((ing, idx) => {
+            const li = document.createElement('li');
+            const isChecked = checkedSet.has(idx);
+            li.className = `ingredient-item${isChecked ? ' checked' : ''}`;
+            li.innerHTML = `
+                <div class="ing-left">
+                    <span class="ing-check"><i class="fa-solid fa-check"></i></span>
+                    <span class="ing-name">${escapeHtml(ing.name)}</span>
+                </div>
+                <span class="ing-qty">${escapeHtml(formatQuantity(ing.qty, ing.unit, currentScale))}</span>
+            `;
+            li.addEventListener('click', () => {
+                if (checkedSet.has(idx)) checkedSet.delete(idx);
+                else checkedSet.add(idx);
+                li.classList.toggle('checked', checkedSet.has(idx));
+                updateIngredientProgress(recipe);
+            });
+            list.appendChild(li);
+        });
+        updateIngredientProgress(recipe);
+    }
+
+    function updateIngredientProgress(recipe) {
+        const total = (recipe.ingredients || []).length;
+        const done = (checkedIngredients.get(recipe.id) || new Set()).size;
+        const text = document.getElementById('ing-progress-text');
+        const resetBtn = document.getElementById('ing-reset-btn');
+        if (done > 0) {
+            text.textContent = `${done} von ${total} Zutaten abgehakt`;
+            resetBtn.classList.add('show');
+        } else {
+            text.textContent = 'Antippen zum Abhaken beim Kochen';
+            resetBtn.classList.remove('show');
+        }
+    }
+
+    function resetRecipeChecks() {
+        if (currentRecipeId === null) return;
+        checkedIngredients.set(currentRecipeId, new Set());
+        checkedSteps.set(currentRecipeId, new Set());
+        const recipe = recipes.find(r => r.id === currentRecipeId);
+        if (recipe) {
+            renderIngredients(recipe);
+            renderSteps(recipe);
+        }
+    }
+
+    function renderSteps(recipe) {
+        const list = document.getElementById('steps-list');
+        list.innerHTML = '';
+        if (!checkedSteps.has(recipe.id)) checkedSteps.set(recipe.id, new Set());
+        const doneSet = checkedSteps.get(recipe.id);
+
+        const { steps, note } = parseStepsAndNote(recipe.steps);
+        steps.forEach((step, idx) => {
+            const li = document.createElement('li');
+            li.className = `step-item${doneSet.has(idx) ? ' done' : ''}`;
+            li.innerHTML = `
+                <span class="step-num">${idx + 1}</span>
+                <span class="step-text">${escapeHtml(step)}</span>
+            `;
+            li.addEventListener('click', () => {
+                if (doneSet.has(idx)) doneSet.delete(idx);
+                else doneSet.add(idx);
+                li.classList.toggle('done', doneSet.has(idx));
+            });
+            list.appendChild(li);
+        });
+
+        const noteBox = document.getElementById('chef-note-box');
+        if (note) {
+            document.getElementById('chef-note-text').textContent = note;
+            noteBox.style.display = 'block';
+        } else {
+            noteBox.style.display = 'none';
+        }
+    }
+
+    function toggleBookPaperMode() {
+        paperMode = !paperMode;
+        const spread = document.getElementById('book-spread');
+        const btn = document.getElementById('theme-toggle-btn');
+        spread.classList.toggle('paper-mode', paperMode);
+        btn.classList.toggle('active', paperMode);
+        btn.innerHTML = paperMode
+            ? '<i class="fa-solid fa-moon"></i><span>Nacht</span>'
+            : '<i class="fa-solid fa-sun"></i><span>Papier</span>';
+    }
+
+    async function toggleWakeLock() {
+        const btn = document.getElementById('wakelock-btn');
+        if (!('wakeLock' in navigator)) {
+            showToast('Display-Wachhalten wird von diesem Browser nicht unterstützt');
+            return;
+        }
+        try {
+            if (wakeLockSentinel) {
+                await wakeLockSentinel.release();
+                wakeLockSentinel = null;
+                btn.classList.remove('active');
+                showToast('Display-Wachhalten aus');
+            } else {
+                wakeLockSentinel = await navigator.wakeLock.request('screen');
+                btn.classList.add('active');
+                showToast('Display bleibt beim Kochen wach');
+                wakeLockSentinel.addEventListener('release', () => {
+                    wakeLockSentinel = null;
+                    btn.classList.remove('active');
                 });
             }
+        } catch (err) {
+            showToast('Wachhalten konnte nicht aktiviert werden');
+        }
+    }
 
-            if (editingId) {
-                const idx = recipes.findIndex(r => r.id === editingId);
-                if (idx !== -1) {
-                    recipes[idx] = { ...recipes[idx], ...newRecipeData };
-                }
-                editingId = null;
-            } else {
-                newRecipeData.id = Date.now();
-                recipes.push(newRecipeData);
+    async function copyIngredientsToClipboard() {
+        const recipe = recipes.find(r => r.id === currentRecipeId);
+        if (!recipe) return;
+        const lines = (recipe.ingredients || []).map(ing =>
+            `• ${formatQuantity(ing.qty, ing.unit, currentScale)} — ${ing.name}`
+        );
+        const text = `${recipe.name} (${Math.abs(currentScale - 1) < 0.01 ? 'Original' : currentScale + '×'})\n` + lines.join('\n');
+        try {
+            await navigator.clipboard.writeText(text);
+            showToast('Zutaten in die Zwischenablage kopiert');
+        } catch (e) {
+            showToast('Kopieren fehlgeschlagen');
+        }
+    }
+
+    function printShoppingList() {
+        const recipe = recipes.find(r => r.id === currentRecipeId);
+        if (!recipe) return;
+        const scaleLabel = Math.abs(currentScale - 1) < 0.01 ? 'Originalrezept' : `Skaliert (${String(currentScale).replace('.', ',')}×)`;
+        let html = `<h1 style="font-family: Georgia, serif; color: #5b172b; font-size: 26px; margin-bottom: 6px;">${escapeHtml(recipe.name)}</h1>`;
+        html += `<p style="color:#666; margin-bottom: 20px;">Einkaufsliste · ${scaleLabel}</p><ul style="font-size: 15px; line-height: 1.8;">`;
+        (recipe.ingredients || []).forEach(ing => {
+            html += `<li><strong>${escapeHtml(formatQuantity(ing.qty, ing.unit, currentScale))}</strong> — ${escapeHtml(ing.name)}</li>`;
+        });
+        html += '</ul>';
+        const win = window.open('', '_blank');
+        if (!win) { showToast('Pop-up blockiert'); return; }
+        win.document.write(`<!DOCTYPE html><html lang="de"><head><meta charset="UTF-8"><title>Einkaufsliste – ${escapeHtml(recipe.name)}</title><style>body{font-family:system-ui,sans-serif;padding:36px;max-width:620px;margin:0 auto;color:#222}</style></head><body>${html}<p style="margin-top:36px;font-size:12px;color:#888;">Aus Ingrids Kochbuch • ${new Date().toLocaleDateString('de-DE')}</p></body></html>`);
+        win.document.close();
+        setTimeout(() => win.print(), 250);
+    }
+
+    function closeModal() {
+        document.getElementById('recipe-modal').classList.remove('open');
+        document.body.style.overflow = '';
+        currentRecipeId = null;
+    }
+
+    /* Filter Modal */
+    function showFilterModal() {
+        populateFilterCheckboxes();
+        document.getElementById('filter-modal').classList.add('open');
+    }
+    function hideFilterModal() {
+        document.getElementById('filter-modal').classList.remove('open');
+    }
+    function populateFilterCheckboxes() {
+        const mealBox = document.getElementById('meal-filters');
+        const descBox = document.getElementById('desc-filters');
+        mealBox.innerHTML = getUniqueCategories('meal').map(cat => `
+            <label class="check-tile">
+                <input type="checkbox" value="${escapeHtml(cat)}" ${activeFilters.meal.includes(cat) ? 'checked' : ''}>
+                <span>${escapeHtml(cat)}</span>
+            </label>`).join('');
+        descBox.innerHTML = getUniqueCategories('desc').map(cat => `
+            <label class="check-tile">
+                <input type="checkbox" value="${escapeHtml(cat)}" ${activeFilters.desc.includes(cat) ? 'checked' : ''}>
+                <span>${escapeHtml(cat)}</span>
+            </label>`).join('');
+    }
+    function applyFilters() {
+        activeFilters.meal = Array.from(document.querySelectorAll('#meal-filters input:checked')).map(c => c.value);
+        activeFilters.desc = Array.from(document.querySelectorAll('#desc-filters input:checked')).map(c => c.value);
+        hideFilterModal();
+        filterRecipes();
+    }
+    function clearFilters() {
+        activeFilters = { meal: [], desc: [] };
+        quickMealFilter = 'ALL';
+        quickHealthyOnly = false;
+        renderQuickPills();
+        hideFilterModal();
+        filterRecipes();
+    }
+
+    /* Add / Edit Modal */
+    function ensureSelectOption(selectEl, value) {
+        if (!value) return;
+        const exists = Array.from(selectEl.options).some(o => o.value === value);
+        if (!exists) {
+            const opt = document.createElement('option');
+            opt.value = value;
+            opt.textContent = value;
+            selectEl.appendChild(opt);
+        }
+        selectEl.value = value;
+    }
+
+    function showAddModal() {
+        document.getElementById('add-modal').classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+    function hideAddModal() {
+        document.getElementById('add-modal').classList.remove('open');
+        document.body.style.overflow = '';
+        resetAddModal();
+    }
+    function resetAddModal() {
+        editingId = null;
+        document.getElementById('add-modal-title').textContent = 'Neues Rezept';
+        document.getElementById('save-btn').textContent = 'Speichern';
+        document.getElementById('delete-btn').style.display = 'none';
+        document.getElementById('new-name').value = '';
+        document.getElementById('new-duration').value = 45;
+        document.getElementById('new-ingredients').value = '';
+        document.getElementById('new-steps').value = '';
+        document.getElementById('new-healthy').checked = false;
+    }
+    function editRecipe(id) {
+        const recipe = recipes.find(r => r.id === id);
+        if (!recipe) return;
+        closeModal();
+        editingId = id;
+        document.getElementById('add-modal-title').textContent = 'Rezept bearbeiten';
+        document.getElementById('new-name').value = recipe.name;
+        document.getElementById('new-duration').value = recipe.duration;
+        ensureSelectOption(document.getElementById('new-meal-cat'), recipe.mealCat);
+        ensureSelectOption(document.getElementById('new-desc-cat'), recipe.descCat);
+        document.getElementById('new-healthy').checked = Boolean(recipe.healthy);
+
+        const ingText = (recipe.ingredients || []).map(i => {
+            if (i.qty === null || i.qty === undefined || i.qty === '') {
+                return i.unit ? `${i.name} | ${i.unit}` : i.name;
             }
+            return `${i.qty} ${i.unit || ''} ${i.name}`.replace(/\s+/g, ' ').trim();
+        }).join('\n');
+        document.getElementById('new-ingredients').value = ingText;
+        document.getElementById('new-steps').value = recipe.steps || '';
+        document.getElementById('save-btn').textContent = 'Aktualisieren';
+        document.getElementById('delete-btn').style.display = 'inline-flex';
+        showAddModal();
+    }
+    function addNewRecipe() {
+        const name = document.getElementById('new-name').value.trim();
+        if (!name) { showToast('Bitte einen Rezeptnamen eingeben'); return; }
 
-            renderGrid();
-            hideAddModal();
-        }
-
-        function exportRecipesAsJSON() {
-            const dataStr = JSON.stringify(recipes, null, 2);
-            const dataUri = 'data:application/json;charset=utf-8,' + encodeURIComponent(dataStr);
-            const exportFileDefaultName = 'recipes.json';
-            const linkElement = document.createElement('a');
-            linkElement.setAttribute('href', dataUri);
-            linkElement.setAttribute('download', exportFileDefaultName);
-            linkElement.click();
-        }
-
-        function showFilterModal() {
-            const modal = document.getElementById('filter-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            
-            populateFilterCheckboxes();
-        }
-
-        function hideFilterModal() {
-            const modal = document.getElementById('filter-modal');
-            modal.classList.remove('flex');
-            modal.classList.add('hidden');
-        }
-
-        function populateFilterCheckboxes() {
-            const mealContainer = document.getElementById('meal-filters');
-            const descContainer = document.getElementById('desc-filters');
-            mealContainer.innerHTML = '';
-            descContainer.innerHTML = '';
-            
-            const mealCats = getUniqueCategories('meal');
-            const descCats = getUniqueCategories('desc');
-            
-            mealCats.forEach(cat => {
-                const checked = activeFilters.meal.includes(cat) ? 'checked' : '';
-                const div = document.createElement('div');
-                div.className = 'flex items-center gap-x-2 bg-[#f8f5f2] px-3 py-2 rounded-2xl';
-                div.innerHTML = `
-                    <input type="checkbox" id="meal-${cat}" value="${cat}" ${checked} class="accent-[#722F37]">
-                    <label for="meal-${cat}" class="text-sm cursor-pointer">${cat}</label>
-                `;
-                mealContainer.appendChild(div);
-            });
-            
-            descCats.forEach(cat => {
-                const checked = activeFilters.desc.includes(cat) ? 'checked' : '';
-                const div = document.createElement('div');
-                div.className = 'flex items-center gap-x-2 bg-[#f8f5f2] px-3 py-2 rounded-2xl';
-                div.innerHTML = `
-                    <input type="checkbox" id="desc-${cat}" value="${cat}" ${checked} class="accent-[#722F37]">
-                    <label for="desc-${cat}" class="text-sm cursor-pointer">${cat}</label>
-                `;
-                descContainer.appendChild(div);
+        const ingredients = [];
+        const ingText = document.getElementById('new-ingredients').value.trim();
+        if (ingText) {
+            ingText.split('\n').forEach(rawLine => {
+                const line = rawLine.trim();
+                if (!line) return;
+                if (line.includes('|')) {
+                    const [n, u] = line.split('|').map(s => s.trim());
+                    if (n) ingredients.push({ name: n, qty: null, unit: u || 'nach Geschmack' });
+                    return;
+                }
+                const m = line.match(/^(\d+(?:[.,]\d+)?)\s+(\S+)\s+(.+)$/);
+                if (m) {
+                    ingredients.push({ qty: parseFloat(m[1].replace(',', '.')), unit: m[2], name: m[3].trim() });
+                } else {
+                    ingredients.push({ qty: null, unit: 'nach Geschmack', name: line });
+                }
             });
         }
 
-        function applyFilters() {
-            activeFilters.meal = [];
-            activeFilters.desc = [];
-            
-            document.querySelectorAll('#meal-filters input:checked').forEach(cb => activeFilters.meal.push(cb.value));
-            document.querySelectorAll('#desc-filters input:checked').forEach(cb => activeFilters.desc.push(cb.value));
-            
-            hideFilterModal();
-            filterRecipes();
+        const payload = {
+            name,
+            duration: parseInt(document.getElementById('new-duration').value, 10) || 45,
+            mealCat: document.getElementById('new-meal-cat').value,
+            descCat: document.getElementById('new-desc-cat').value,
+            healthy: document.getElementById('new-healthy').checked,
+            ingredients,
+            steps: document.getElementById('new-steps').value.trim()
+        };
+
+        if (editingId !== null) {
+            const idx = recipes.findIndex(r => r.id === editingId);
+            if (idx !== -1) recipes[idx] = { ...recipes[idx], ...payload };
+            showToast('Rezept aktualisiert (mit Download-Knopf als recipes.json sichern)');
+        } else {
+            const maxId = recipes.reduce((m, r) => Math.max(m, Number(r.id) || 0), 0);
+            recipes.push({ id: maxId + 1, ...payload });
+            showToast('Rezept hinzugefügt (mit Download-Knopf als recipes.json sichern)');
         }
 
-        function clearFilters() {
-            activeFilters = { meal: [], desc: [] };
-            document.querySelectorAll('#meal-filters input, #desc-filters input').forEach(cb => cb.checked = false);
-            hideFilterModal();
-            filterRecipes();
-        }
+        updateHeroStats();
+        renderQuickPills();
+        filterRecipes();
+        HeroBook3D.updateCoverCount(recipes.length);
+        hideAddModal();
+    }
+    function deleteCurrentRecipe() {
+        if (editingId === null) return;
+        if (!confirm('Dieses Rezept wirklich entfernen?')) return;
+        recipes = recipes.filter(r => r.id !== editingId);
+        updateHeroStats();
+        renderQuickPills();
+        filterRecipes();
+        HeroBook3D.updateCoverCount(recipes.length);
+        hideAddModal();
+        showToast('Rezept entfernt');
+    }
+    function exportRecipesAsJSON() {
+        const blob = new Blob([JSON.stringify(recipes, null, 2)], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'recipes.json';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('recipes.json exportiert');
+    }
 
-        function filterRecipes() {
-            const term = document.getElementById('search-input').value.toLowerCase().trim();
-            let filtered = recipes;
-            
-            if (term) {
-                filtered = filtered.filter(r => 
-                    r.name.toLowerCase().includes(term) || 
-                    r.ingredients.some(i => i.name.toLowerCase().includes(term)) ||
-                    r.descCat.toLowerCase().includes(term)
-                );
+    /* Init & Keyboard Shortcuts */
+    window.addEventListener('DOMContentLoaded', () => {
+        AmbientStage.init();
+        HeroBook3D.init();
+        PageCurl3D.init();
+        loadRecipes();
+
+        const searchInput = document.getElementById('search-input');
+        searchInput.addEventListener('input', filterRecipes);
+
+        document.addEventListener('keydown', e => {
+            if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+                e.preventDefault();
+                searchInput.focus();
+            } else if (e.key === 'Escape') {
+                if (document.getElementById('filter-modal').classList.contains('open')) hideFilterModal();
+                else if (document.getElementById('add-modal').classList.contains('open')) hideAddModal();
+                else if (document.getElementById('recipe-modal').classList.contains('open')) closeModal();
+            } else if (document.getElementById('recipe-modal').classList.contains('open')) {
+                if (e.key === 'ArrowRight') stepRecipe(1);
+                if (e.key === 'ArrowLeft') stepRecipe(-1);
             }
-            
-            renderGrid(filtered);
-        }
-
-        function closeModal() {
-            const modal = document.getElementById('recipe-modal');
-            modal.classList.remove('flex');
-            modal.classList.add('hidden');
-            document.body.style.overflow = '';
-            currentRecipeId = null;
-        }
-
-        async function init() {
-            initializeTailwind();
-            await loadRecipes();
-            
-            const searchInput = document.getElementById('search-input');
-            searchInput.addEventListener('input', filterRecipes);
-            
-            document.addEventListener('keydown', function(e) {
-                if (e.key === '/' && document.activeElement.tagName === 'BODY') {
-                    e.preventDefault();
-                    searchInput.focus();
-                }
-                if (e.key === 'Escape') {
-                    const modals = document.querySelectorAll('.fixed');
-                    let closed = false;
-                    modals.forEach(m => {
-                        if (!m.classList.contains('hidden') && m.id !== 'recipe-modal') {
-                            m.classList.add('hidden');
-                            m.classList.remove('flex');
-                            closed = true;
-                        }
-                    });
-                    if (!closed) {
-                        const recipeModal = document.getElementById('recipe-modal');
-                        if (!recipeModal.classList.contains('hidden')) closeModal();
-                    }
-                }
-            });
-
-            console.log('%c[Ingrid´s Kochbuch] PWA ready – stur, praktisch und mit Liebe gebaut.', 'color:#722F37');
-        }
-
-        window.onload = init;
+        });
+    });
     </script>
 </body>
 </html>
